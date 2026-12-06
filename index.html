@@ -1,0 +1,2857 @@
+<!DOCTYPE html>
+<html lang="en" class="antialiased">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>DayFlow — Daily Schedule, Workout & Meal Tracker</title>
+  <meta name="application-name" content="DayFlow" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DayFlow" />
+  <meta name="theme-color" content="#4f46e5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM2MzY2ZjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjN2MzYWVkIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0idXJsKCNnKSIvPgogIDxyZWN0IHg9IjExNiIgeT0iMTQwIiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjI0OCIgcng9IjM2IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMjgiLz4KICA8bGluZSB4MT0iMTE2IiB5MT0iMjE2IiB4Mj0iMzk2IiB5Mj0iMjE2IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMjgiLz4KICA8bGluZSB4MT0iMTg0IiB5MT0iMTA0IiB4Mj0iMTg0IiB5Mj0iMTY0IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxsaW5lIHgxPSIzMjgiIHkxPSIxMDQiIHgyPSIzMjgiIHkyPSIxNjQiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMjU2IiBjeT0iMzA0IiByPSI0NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjI0Ii8+CiAgPHBvbHlsaW5lIHBvaW50cz0iMjU2LDI4MCAyNTYsMzA0IDI3NCwzMTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPg==" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM2MzY2ZjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjN2MzYWVkIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0idXJsKCNnKSIvPgogIDxyZWN0IHg9IjExNiIgeT0iMTQwIiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjI0OCIgcng9IjM2IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMjgiLz4KICA8bGluZSB4MT0iMTE2IiB5MT0iMjE2IiB4Mj0iMzk2IiB5Mj0iMjE2IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMjgiLz4KICA8bGluZSB4MT0iMTg0IiB5MT0iMTA0IiB4Mj0iMTg0IiB5Mj0iMTY0IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxsaW5lIHgxPSIzMjgiIHkxPSIxMDQiIHgyPSIzMjgiIHkyPSIxNjQiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMjU2IiBjeT0iMzA0IiByPSI0NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjI0Ii8+CiAgPHBvbHlsaW5lIHBvaW50cz0iMjU2LDI4MCAyNTYsMzA0IDI3NCwzMTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPg==" />
+  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%20%22DayFlow%20%5Cu2014%20Daily%20Schedule%2C%20Workout%20%26%20Meal%20Tracker%22%2C%20%22short_name%22%3A%20%22DayFlow%22%2C%20%22description%22%3A%20%22Personal%20daily%20schedule%2C%20workout%2C%20meal%2C%20hydration%2C%20and%20habit%20tracker.%22%2C%20%22start_url%22%3A%20%22./%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22background_color%22%3A%20%22%230f172a%22%2C%20%22theme_color%22%3A%20%22%234f46e5%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI%2BCiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM2MzY2ZjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjN2MzYWVkIi8%2BCiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0idXJsKCNnKSIvPgogIDxyZWN0IHg9IjExNiIgeT0iMTQwIiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjI0OCIgcng9IjM2IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMjgiLz4KICA8bGluZSB4MT0iMTE2IiB5MT0iMjE2IiB4Mj0iMzk2IiB5Mj0iMjE2IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMjgiLz4KICA8bGluZSB4MT0iMTg0IiB5MT0iMTA0IiB4Mj0iMTg0IiB5Mj0iMTY0IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxsaW5lIHgxPSIzMjgiIHkxPSIxMDQiIHgyPSIzMjgiIHkyPSIxNjQiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8%2BCiAgPGNpcmNsZSBjeD0iMjU2IiBjeT0iMzA0IiByPSI0NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjI0Ii8%2BCiAgPHBvbHlsaW5lIHBvaW50cz0iMjU2LDI4MCAyNTYsMzA0IDI3NCwzMTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BCjwvc3ZnPg%3D%3D%22%2C%20%22sizes%22%3A%20%22any%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%2C%20%22purpose%22%3A%20%22any%20maskable%22%7D%5D%7D" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Hide scrollbar for horizontal pill lists */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    /* Smooth progress ring transition */
+    .progress-ring-circle {
+      transition: stroke-dashoffset 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+    /* Custom subtle animations */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col md:flex-row transition-colors duration-200 selection:bg-indigo-500/20">
+
+  <!-- Desktop Left Sidebar -->
+  <aside class="hidden md:flex md:flex-col md:w-64 lg:w-68 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 shrink-0 sticky top-0 h-screen">
+    <div class="p-5 flex items-center gap-3 border-b border-slate-100 dark:border-slate-800">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20">
+        <i data-lucide="calendar-clock" class="w-5 h-5"></i>
+      </div>
+      <div>
+        <h1 class="font-bold text-lg tracking-tight leading-tight">DayFlow</h1>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Daily Rhythm & Tracker</p>
+      </div>
+    </div>
+
+    <nav class="flex-1 p-3 space-y-1 overflow-y-auto" aria-label="Main navigation">
+      <button type="button" data-nav="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+        <span>Overview</span>
+      </button>
+      <button type="button" data-nav="schedule" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="clock" class="w-4 h-4"></i>
+        <span>Daily Schedule</span>
+        <span id="sidebar-schedule-badge" class="ml-auto text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">0/0</span>
+      </button>
+      <button type="button" data-nav="workouts" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="dumbbell" class="w-4 h-4"></i>
+        <span>Workouts</span>
+        <span id="sidebar-workout-badge" class="ml-auto text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">0m</span>
+      </button>
+      <button type="button" data-nav="meals" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="utensils" class="w-4 h-4"></i>
+        <span>Meals & Water</span>
+        <span id="sidebar-meal-badge" class="ml-auto text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">0</span>
+      </button>
+      <button type="button" data-nav="wellness" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="sparkles" class="w-4 h-4"></i>
+        <span>Habits & Notes</span>
+      </button>
+    </nav>
+
+    <!-- Sidebar Mini Focus Timer -->
+    <div class="p-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
+      <div class="p-3.5 rounded-xl bg-gradient-to-br from-slate-900 to-slate-800 dark:from-indigo-950/80 dark:to-slate-900 text-white border border-slate-700/50">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-indigo-300 flex items-center gap-1.5">
+            <i data-lucide="timer" class="w-3.5 h-3.5"></i> Focus Timer
+          </span>
+          <button type="button" id="open-timer-modal-btn" class="text-xs text-slate-300 hover:text-white underline-offset-2 hover:underline">Expand</button>
+        </div>
+        <div class="flex items-center justify-between">
+          <span id="sidebar-timer-display" class="text-2xl font-bold tabular-nums tracking-tight">25:00</span>
+          <button type="button" id="sidebar-timer-toggle" class="w-9 h-9 rounded-lg bg-indigo-500 hover:bg-indigo-400 flex items-center justify-center transition-colors" aria-label="Start or pause focus timer">
+            <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+          </button>
+        </div>
+        <p id="sidebar-timer-task" class="text-[11px] text-slate-400 truncate mt-1">Ready for deep work</p>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="desktop-sync-btn" class="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+          <span id="desktop-sync-dot" class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
+          <span id="desktop-sync-label" class="truncate">Sync / Backup</span>
+        </button>
+        <button type="button" id="desktop-theme-btn" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors" aria-label="Toggle dark mode">
+          <i data-lucide="moon" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content Shell -->
+  <div class="flex-1 flex flex-col min-w-0 pb-20 md:pb-6">
+
+    <!-- Top Sticky Header -->
+    <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 px-4 py-3 md:px-6">
+      <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
+        <!-- Mobile Brand -->
+        <div class="flex items-center gap-2 md:hidden">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white shadow-sm">
+            <i data-lucide="calendar-clock" class="w-4 h-4"></i>
+          </div>
+          <span class="font-bold text-base tracking-tight">DayFlow</span>
+        </div>
+
+        <!-- Date Navigation -->
+        <div class="flex items-center gap-1 sm:gap-2 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl">
+          <button type="button" id="prev-day-btn" class="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-white dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors" aria-label="Previous day">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+          <div class="relative flex items-center">
+            <input type="date" id="date-picker" class="sr-only" aria-label="Choose date" />
+            <button type="button" id="date-display-btn" class="px-2.5 py-1 rounded-lg hover:bg-white dark:hover:bg-slate-700 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-1.5 transition-colors">
+              <span id="current-date-label">Today</span>
+              <i data-lucide="calendar" class="w-3.5 h-3.5 text-slate-400"></i>
+            </button>
+          </div>
+          <button type="button" id="next-day-btn" class="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-white dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors" aria-label="Next day">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+          <button type="button" id="today-btn" class="hidden sm:inline-flex px-2.5 py-1 rounded-lg text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:bg-white dark:hover:bg-slate-700 transition-colors">
+            Today
+          </button>
+        </div>
+
+        <!-- Right Header Actions -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <button type="button" id="mobile-timer-btn" class="md:hidden w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200 relative" aria-label="Focus Timer">
+            <i data-lucide="timer" class="w-4 h-4"></i>
+            <span id="mobile-timer-dot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          </button>
+          <button type="button" id="mobile-sync-btn" class="md:hidden w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200 relative" aria-label="Cloud sync and backup">
+            <i data-lucide="cloud" class="w-4 h-4"></i>
+            <span id="mobile-sync-dot" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-slate-400"></span>
+          </button>
+          <button type="button" id="mobile-theme-btn" class="md:hidden w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200" aria-label="Toggle dark mode">
+            <i data-lucide="moon" class="w-4 h-4"></i>
+          </button>
+          <button type="button" id="quick-add-btn" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm shadow-indigo-500/20 transition-all active:scale-95">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Quick Add</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dynamic View Container -->
+    <main id="app-main" class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 md:px-6 md:py-6 space-y-6">
+      <!-- Views are rendered dynamically into sections below -->
+
+      <!-- VIEW 1: DASHBOARD OVERVIEW -->
+      <section id="view-dashboard" class="view-section space-y-6 animate-fade-in">
+        <!-- Hero Greeting Banner -->
+        <div class="rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 text-white p-5 sm:p-6 shadow-lg shadow-indigo-500/15 relative overflow-hidden">
+          <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p id="greeting-subtitle" class="text-indigo-100 text-xs sm:text-sm font-medium mb-1">Daily Command Center</p>
+              <h2 id="greeting-title" class="text-xl sm:text-2xl font-bold tracking-tight">Stay in flow today</h2>
+              <p id="greeting-summary" class="text-indigo-100/90 text-xs sm:text-sm mt-1.5 max-w-xl">Track your schedule, fuel your body, and hit your movement targets.</p>
+            </div>
+            <!-- SVG Progress Ring -->
+            <div class="flex items-center gap-4 bg-white/15 backdrop-blur-md rounded-2xl px-4 py-3 self-start sm:self-auto border border-white/20">
+              <div class="relative w-14 h-14 flex items-center justify-center">
+                <svg class="w-14 h-14" viewBox="0 0 64 64">
+                  <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="6"></circle>
+                  <circle id="dash-ring-circle" class="progress-ring-circle" cx="32" cy="32" r="26" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="163.36"></circle>
+                </svg>
+                <span id="dash-ring-pct" class="absolute text-xs font-bold">0%</span>
+              </div>
+              <div>
+                <p class="text-xs text-indigo-100 font-medium">Day Score</p>
+                <p id="dash-ring-detail" class="text-sm font-bold">0 of 0 done</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Summary KPI Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <button type="button" data-jump="schedule" class="text-left p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 transition-all shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                <i data-lucide="calendar-check" class="w-4 h-4"></i>
+              </span>
+              <span id="kpi-schedule-pct" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">0%</span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Schedule</p>
+            <p id="kpi-schedule-val" class="text-lg sm:text-xl font-bold mt-0.5">0 / 0</p>
+            <p id="kpi-schedule-sub" class="text-[11px] text-slate-400 mt-0.5">0h planned</p>
+          </button>
+
+          <button type="button" data-jump="workouts" class="text-left p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-emerald-300 dark:hover:border-emerald-700 transition-all shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                <i data-lucide="flame" class="w-4 h-4"></i>
+              </span>
+              <span id="kpi-workout-count" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">0 sessions</span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Workouts</p>
+            <p id="kpi-workout-val" class="text-lg sm:text-xl font-bold mt-0.5">0 min</p>
+            <p id="kpi-workout-sub" class="text-[11px] text-slate-400 mt-0.5">0 kcal burned</p>
+          </button>
+
+          <button type="button" data-jump="meals" class="text-left p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-amber-300 dark:hover:border-amber-700 transition-all shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                <i data-lucide="utensils-crossed" class="w-4 h-4"></i>
+              </span>
+              <span id="kpi-meal-pct" class="text-xs font-semibold text-amber-600 dark:text-amber-400">0%</span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Nutrition</p>
+            <p id="kpi-meal-val" class="text-lg sm:text-xl font-bold mt-0.5">0 kcal</p>
+            <p id="kpi-meal-sub" class="text-[11px] text-slate-400 mt-0.5">0g protein</p>
+          </button>
+
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-9 h-9 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+                <i data-lucide="droplets" class="w-4 h-4"></i>
+              </span>
+              <div class="flex items-center gap-1">
+                <button type="button" id="dash-water-minus" class="w-6 h-6 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center text-xs font-bold" aria-label="Remove glass of water">-</button>
+                <button type="button" id="dash-water-plus" class="w-6 h-6 rounded-md bg-sky-500 hover:bg-sky-600 text-white flex items-center justify-center text-xs font-bold" aria-label="Add glass of water">+</button>
+              </div>
+            </div>
+            <div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Hydration</p>
+              <p id="kpi-water-val" class="text-lg sm:text-xl font-bold mt-0.5">0 / 8</p>
+              <p id="kpi-water-sub" class="text-[11px] text-slate-400 mt-0.5">0 ml logged</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Middle Grid: Up Next + Time Allocation Chart -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Up Next / Timeline Preview -->
+          <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="font-bold text-base">Today's Timeline</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Next upcoming & active blocks</p>
+              </div>
+              <button type="button" data-jump="schedule" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1">
+                Full Schedule <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+            <div id="dash-timeline-list" class="space-y-2.5 flex-1"></div>
+          </div>
+
+          <!-- Daily Balance Chart + Mood -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-bold text-base">Time Allocation</h3>
+                <span id="dash-total-hours" class="text-xs font-medium text-slate-500 dark:text-slate-400">0 hrs</span>
+              </div>
+              <div class="relative h-52">
+                <canvas id="timeBalanceChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Quick Mood & Habits Card -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-bold text-base">Quick Check-in</h3>
+                <button type="button" data-jump="wellness" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Journal</button>
+              </div>
+              <div class="flex items-center justify-between gap-1 mb-4" id="dash-mood-buttons"></div>
+              <div class="space-y-2" id="dash-habits-preview"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: DAILY SCHEDULE -->
+      <section id="view-schedule" class="view-section hidden space-y-5 animate-fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold tracking-tight">Daily Schedule</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Time-block your day and track completion in real time.</p>
+          </div>
+          <button type="button" id="add-schedule-btn" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition-all active:scale-95">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Add Activity</span>
+          </button>
+        </div>
+
+        <!-- Category Filter Bar -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="schedule-filter-bar">
+          <button type="button" data-cat-filter="all" class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all">All</button>
+          <button type="button" data-cat-filter="work" class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all">Deep Work</button>
+          <button type="button" data-cat-filter="fitness" class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all">Workout</button>
+          <button type="button" data-cat-filter="meal" class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all">Meal</button>
+          <button type="button" data-cat-filter="personal" class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all">Personal</button>
+          <button type="button" data-cat-filter="break" class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all">Rest & Break</button>
+        </div>
+
+        <!-- Schedule Timeline List -->
+        <div id="schedule-timeline" class="space-y-3"></div>
+      </section>
+
+      <!-- VIEW 3: WORKOUTS -->
+      <section id="view-workouts" class="view-section hidden space-y-5 animate-fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold tracking-tight">Workout Tracker</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Log strength sets, cardio sessions, and weekly movement trends.</p>
+          </div>
+          <button type="button" id="add-workout-btn" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition-all active:scale-95">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Log Workout</span>
+          </button>
+        </div>
+
+        <!-- Workout Stats Row -->
+        <div class="grid grid-cols-3 gap-3">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-sm">
+            <p class="text-xs text-slate-500 dark:text-slate-400">Active Time</p>
+            <p id="wk-stat-mins" class="text-xl font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">0 min</p>
+          </div>
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-sm">
+            <p class="text-xs text-slate-500 dark:text-slate-400">Est. Burn</p>
+            <p id="wk-stat-cals" class="text-xl font-bold text-orange-500 mt-0.5">0 kcal</p>
+          </div>
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-sm">
+            <p class="text-xs text-slate-500 dark:text-slate-400">Exercises Done</p>
+            <p id="wk-stat-ex" class="text-xl font-bold text-indigo-600 dark:text-indigo-400 mt-0.5">0 / 0</p>
+          </div>
+        </div>
+
+        <!-- Quick Presets -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-sm">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">1-Tap Quick Templates</p>
+          <div class="flex flex-wrap gap-2" id="workout-presets"></div>
+        </div>
+
+        <!-- Workouts List + Weekly Chart -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 space-y-3" id="workouts-list"></div>
+          <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm self-start">
+            <h3 class="font-bold text-base mb-1">7-Day Activity Trend</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Workout minutes over the last 7 days</p>
+            <div class="relative h-56">
+              <canvas id="weeklyWorkoutChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: MEALS & NUTRITION -->
+      <section id="view-meals" class="view-section hidden space-y-5 animate-fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold tracking-tight">Meals & Hydration</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Monitor calories, macros, and daily water intake.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="edit-goals-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-semibold transition-colors">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+              <span>Goals</span>
+            </button>
+            <button type="button" id="add-meal-btn" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold shadow-sm transition-all active:scale-95">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Log Meal</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Nutrition Summary + Water Tracker -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Macros Card -->
+          <div class="lg:col-span-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm">
+            <div class="flex items-baseline justify-between mb-3">
+              <div>
+                <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Daily Calories</p>
+                <div class="flex items-baseline gap-1.5 mt-0.5">
+                  <span id="meal-total-kcal" class="text-2xl sm:text-3xl font-extrabold">0</span>
+                  <span id="meal-goal-kcal" class="text-sm text-slate-400 font-medium">/ 2200 kcal</span>
+                </div>
+              </div>
+              <span id="meal-remaining-kcal" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300">2200 left</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-5">
+              <div id="meal-kcal-bar" class="h-full bg-gradient-to-r from-amber-400 to-orange-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-3 sm:gap-4">
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="font-medium text-slate-600 dark:text-slate-300">Protein</span>
+                  <span id="macro-protein-text" class="font-semibold">0/140g</span>
+                </div>
+                <div class="h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                  <div id="macro-protein-bar" class="h-full bg-rose-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="font-medium text-slate-600 dark:text-slate-300">Carbs</span>
+                  <span id="macro-carbs-text" class="font-semibold">0/240g</span>
+                </div>
+                <div class="h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                  <div id="macro-carbs-bar" class="h-full bg-sky-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="font-medium text-slate-600 dark:text-slate-300">Fats</span>
+                  <span id="macro-fat-text" class="font-semibold">0/70g</span>
+                </div>
+                <div class="h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                  <div id="macro-fat-bar" class="h-full bg-amber-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Water Hydration Card -->
+          <div class="lg:col-span-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-bold text-base flex items-center gap-2">
+                  <i data-lucide="droplets" class="w-4 h-4 text-sky-500"></i> Water Intake
+                </h3>
+                <span id="water-ml-badge" class="text-xs font-semibold text-sky-600 dark:text-sky-400">0 ml</span>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">Tap glasses (250ml each)</p>
+              <div id="water-glasses-grid" class="grid grid-cols-4 gap-2 mb-4"></div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="water-remove-btn" class="flex-1 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-semibold transition-colors">- 1 Glass</button>
+              <button type="button" id="water-add-btn" class="flex-1 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-semibold transition-colors">+ 1 Glass</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Meal Presets -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-sm">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">Quick-Add Meals</p>
+          <div class="flex flex-wrap gap-2" id="meal-presets"></div>
+        </div>
+
+        <!-- Meals Grouped by Slot -->
+        <div id="meals-slots-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- VIEW 5: WELLNESS, HABITS & JOURNAL -->
+      <section id="view-wellness" class="view-section hidden space-y-5 animate-fade-in">
+        <div>
+          <h2 class="text-xl font-bold tracking-tight">Habits, Mood & Daily Notes</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Build consistency with daily micro-habits and evening reflection.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Habits Panel -->
+          <div class="lg:col-span-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-base">Daily Habits</h3>
+              <span id="habits-count-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400">0/0 done</span>
+            </div>
+            <form id="add-habit-form" class="flex gap-2">
+              <input type="text" id="new-habit-input" placeholder="Add a daily habit (e.g., Read 20 mins)..." class="flex-1 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors">Add</button>
+            </form>
+            <div id="habits-full-list" class="space-y-2"></div>
+          </div>
+
+          <!-- Mood, Energy, Sleep & Notes -->
+          <div class="lg:col-span-6 space-y-5">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm space-y-4">
+              <h3 class="font-bold text-base">Mood, Energy & Sleep</h3>
+              <div>
+                <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-2">How are you feeling?</label>
+                <div id="wellness-mood-buttons" class="grid grid-cols-5 gap-2"></div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <div class="flex justify-between text-xs mb-1.5">
+                    <label for="energy-slider" class="font-medium text-slate-500 dark:text-slate-400">Energy Level</label>
+                    <span id="energy-value-label" class="font-bold text-indigo-600 dark:text-indigo-400">4 / 5</span>
+                  </div>
+                  <input type="range" id="energy-slider" min="1" max="5" step="1" value="4" class="w-full accent-indigo-600 cursor-pointer" />
+                </div>
+                <div>
+                  <label for="sleep-hours-input" class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5">Sleep Last Night (hrs)</label>
+                  <input type="number" id="sleep-hours-input" min="0" max="24" step="0.5" placeholder="7.5" class="w-full px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold text-base">Daily Reflection & Notes</h3>
+                <span id="notes-saved-indicator" class="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium opacity-0 transition-opacity">Saved</span>
+              </div>
+              <div>
+                <label for="top-priorities-input" class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Top 3 Priorities</label>
+                <textarea id="top-priorities-input" rows="2" placeholder="1. Finish project milestone&#10;2. Hit 45m workout&#10;3. Sleep before 11 PM" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"></textarea>
+              </div>
+              <div>
+                <label for="daily-journal-input" class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Notes / Wins / Brain Dump</label>
+                <textarea id="daily-journal-input" rows="4" placeholder="Capture thoughts, wins, or adjustments for tomorrow..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-2 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] flex items-center justify-around" aria-label="Mobile navigation">
+    <button type="button" data-nav="dashboard" class="mobile-nav-btn flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[11px] font-medium min-w-[56px]">
+      <i data-lucide="layout-dashboard" class="w-5 h-5 mb-0.5"></i>
+      <span>Home</span>
+    </button>
+    <button type="button" data-nav="schedule" class="mobile-nav-btn flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[11px] font-medium min-w-[56px]">
+      <i data-lucide="clock" class="w-5 h-5 mb-0.5"></i>
+      <span>Schedule</span>
+    </button>
+    <button type="button" id="mobile-fab-btn" class="w-12 h-12 -mt-5 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-500/30 flex items-center justify-center active:scale-95 transition-transform" aria-label="Quick Add">
+      <i data-lucide="plus" class="w-6 h-6"></i>
+    </button>
+    <button type="button" data-nav="workouts" class="mobile-nav-btn flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[11px] font-medium min-w-[56px]">
+      <i data-lucide="dumbbell" class="w-5 h-5 mb-0.5"></i>
+      <span>Workout</span>
+    </button>
+    <button type="button" data-nav="meals" class="mobile-nav-btn flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[11px] font-medium min-w-[56px]">
+      <i data-lucide="utensils" class="w-5 h-5 mb-0.5"></i>
+      <span>Meals</span>
+    </button>
+  </nav>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Quick Add Choice Modal -->
+  <div id="modal-quick-add" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-sm p-5 shadow-2xl border border-slate-200 dark:border-slate-800 animate-fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-bold text-base">Quick Add to Today</h3>
+        <button type="button" data-close-modal="modal-quick-add" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="grid grid-cols-1 gap-2.5">
+        <button type="button" id="qa-schedule-btn" class="flex items-center gap-3.5 p-3.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/50 dark:hover:bg-indigo-950 text-left transition-colors">
+          <span class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0"><i data-lucide="clock" class="w-5 h-5"></i></span>
+          <div>
+            <p class="font-semibold text-sm text-slate-900 dark:text-white">Schedule Block</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Time-block a task, meeting, or break</p>
+          </div>
+        </button>
+        <button type="button" id="qa-workout-btn" class="flex items-center gap-3.5 p-3.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:hover:bg-emerald-950 text-left transition-colors">
+          <span class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0"><i data-lucide="dumbbell" class="w-5 h-5"></i></span>
+          <div>
+            <p class="font-semibold text-sm text-slate-900 dark:text-white">Log Workout</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Track sets, reps, cardio & calories</p>
+          </div>
+        </button>
+        <button type="button" id="qa-meal-btn" class="flex items-center gap-3.5 p-3.5 rounded-xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/50 dark:hover:bg-amber-950 text-left transition-colors">
+          <span class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0"><i data-lucide="utensils" class="w-5 h-5"></i></span>
+          <div>
+            <p class="font-semibold text-sm text-slate-900 dark:text-white">Log Meal</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Add food with calories & macros</p>
+          </div>
+        </button>
+        <button type="button" id="qa-wellness-btn" class="flex items-center gap-3.5 p-3.5 rounded-xl bg-violet-50 hover:bg-violet-100 dark:bg-violet-950/50 dark:hover:bg-violet-950 text-left transition-colors">
+          <span class="w-10 h-10 rounded-xl bg-violet-600 text-white flex items-center justify-center shrink-0"><i data-lucide="sparkles" class="w-5 h-5"></i></span>
+          <div>
+            <p class="font-semibold text-sm text-slate-900 dark:text-white">Habits & Daily Notes</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Check off habits, mood & reflection</p>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Schedule Modal -->
+  <div id="modal-schedule" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-md p-5 shadow-2xl border border-slate-200 dark:border-slate-800 max-h-[90vh] overflow-y-auto animate-fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="modal-schedule-title" class="font-bold text-base">Add Activity</h3>
+        <button type="button" data-close-modal="modal-schedule" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="schedule-form" class="space-y-3.5">
+        <input type="hidden" id="sched-id" />
+        <div>
+          <label for="sched-title" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Activity Title</label>
+          <input type="text" id="sched-title" required placeholder="e.g., Deep Work: Product Roadmap" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="sched-start" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Start Time</label>
+            <input type="time" id="sched-start" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="sched-end" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">End Time</label>
+            <input type="time" id="sched-end" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="sched-category" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Category</label>
+            <select id="sched-category" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="work">Deep Work</option>
+              <option value="fitness">Workout</option>
+              <option value="meal">Meal</option>
+              <option value="personal">Personal</option>
+              <option value="break">Rest & Break</option>
+            </select>
+          </div>
+          <div>
+            <label for="sched-priority" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Priority</label>
+            <select id="sched-priority" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="high">High</option>
+              <option value="medium" selected>Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="sched-notes" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Notes (optional)</label>
+          <textarea id="sched-notes" rows="2" placeholder="Key deliverables, links, or reminders..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="modal-schedule" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm">Save Block</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add / Edit Workout Modal -->
+  <div id="modal-workout" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-lg p-5 shadow-2xl border border-slate-200 dark:border-slate-800 max-h-[90vh] overflow-y-auto animate-fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="modal-workout-title" class="font-bold text-base">Log Workout</h3>
+        <button type="button" data-close-modal="modal-workout" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="workout-form" class="space-y-3.5">
+        <input type="hidden" id="wk-id" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="wk-name" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Workout Name</label>
+            <input type="text" id="wk-name" required placeholder="e.g., Upper Body Strength" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label for="wk-type" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Type</label>
+            <select id="wk-type" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="Strength">Strength</option>
+              <option value="Cardio">Cardio</option>
+              <option value="HIIT">HIIT</option>
+              <option value="Yoga & Mobility">Yoga & Mobility</option>
+              <option value="Sports">Sports</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label for="wk-duration" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Duration (m)</label>
+            <input type="number" id="wk-duration" min="1" max="360" value="45" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label for="wk-calories" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Est. kcal</label>
+            <input type="number" id="wk-calories" min="0" max="3000" value="320" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label for="wk-time" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Start Time</label>
+            <input type="time" id="wk-time" value="07:00" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+        </div>
+
+        <!-- Dynamic Exercises Builder -->
+        <div class="border border-slate-200 dark:border-slate-800 rounded-xl p-3 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Exercises / Drills</span>
+            <button type="button" id="add-exercise-row-btn" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Exercise
+            </button>
+          </div>
+          <div id="wk-exercises-container" class="space-y-2"></div>
+        </div>
+
+        <label id="wk-sync-schedule-wrap" class="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 cursor-pointer">
+          <input type="checkbox" id="wk-sync-schedule" checked class="rounded accent-emerald-600 w-4 h-4" />
+          <span>Also add this workout to my Daily Schedule timeline</span>
+        </label>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="modal-workout" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm">Save Workout</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add / Edit Meal Modal -->
+  <div id="modal-meal" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-md p-5 shadow-2xl border border-slate-200 dark:border-slate-800 max-h-[90vh] overflow-y-auto animate-fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="modal-meal-title" class="font-bold text-base">Log Meal</h3>
+        <button type="button" data-close-modal="modal-meal" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="meal-form" class="space-y-3.5">
+        <input type="hidden" id="meal-id" />
+        <div>
+          <label for="meal-name" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Meal / Food Item</label>
+          <input type="text" id="meal-name" required placeholder="e.g., Paneer Bhurji & 2 Multigrain Rotis" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="meal-slot" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Meal Slot</label>
+            <select id="meal-slot" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <option value="Breakfast">Breakfast</option>
+              <option value="Lunch">Lunch</option>
+              <option value="Dinner">Dinner</option>
+              <option value="Snacks">Snacks</option>
+            </select>
+          </div>
+          <div>
+            <label for="meal-time" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Time</label>
+            <input type="time" id="meal-time" value="13:00" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div>
+            <label for="meal-kcal" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Calories</label>
+            <input type="number" id="meal-kcal" min="0" max="5000" value="450" required class="w-full px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+          <div>
+            <label for="meal-protein" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Protein (g)</label>
+            <input type="number" id="meal-protein" min="0" max="500" value="28" required class="w-full px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+          <div>
+            <label for="meal-carbs" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Carbs (g)</label>
+            <input type="number" id="meal-carbs" min="0" max="500" value="45" required class="w-full px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+          <div>
+            <label for="meal-fat" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Fat (g)</label>
+            <input type="number" id="meal-fat" min="0" max="300" value="14" required class="w-full px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+        </div>
+        <label id="meal-sync-schedule-wrap" class="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 cursor-pointer">
+          <input type="checkbox" id="meal-sync-schedule" class="rounded accent-amber-500 w-4 h-4" />
+          <span>Also add this meal to my Daily Schedule timeline</span>
+        </label>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="modal-meal" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold bg-amber-500 hover:bg-amber-600 text-white shadow-sm">Save Meal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Nutrition Goals Modal -->
+  <div id="modal-goals" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-sm p-5 shadow-2xl border border-slate-200 dark:border-slate-800 animate-fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-bold text-base">Daily Nutrition & Water Goals</h3>
+        <button type="button" data-close-modal="modal-goals" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="goals-form" class="space-y-3">
+        <div>
+          <label for="goal-kcal" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Daily Calories (kcal)</label>
+          <input type="number" id="goal-kcal" min="800" max="8000" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+        </div>
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label for="goal-protein" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Protein (g)</label>
+            <input type="number" id="goal-protein" min="20" max="400" required class="w-full px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+          </div>
+          <div>
+            <label for="goal-carbs" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Carbs (g)</label>
+            <input type="number" id="goal-carbs" min="20" max="800" required class="w-full px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+          </div>
+          <div>
+            <label for="goal-fat" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Fat (g)</label>
+            <input type="number" id="goal-fat" min="15" max="300" required class="w-full px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label for="goal-water" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Water Goal (glasses of 250ml)</label>
+          <input type="number" id="goal-water" min="4" max="20" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="modal-goals" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white">Save Goals</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Focus Timer Modal -->
+  <div id="modal-timer" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-sm p-6 shadow-2xl border border-slate-200 dark:border-slate-800 text-center animate-fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-bold text-base flex items-center gap-2"><i data-lucide="timer" class="w-4 h-4 text-indigo-500"></i> Focus Timer</h3>
+        <div class="flex items-center gap-1">
+          <button type="button" id="timer-mute-btn" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500" aria-label="Toggle timer sound">
+            <i data-lucide="volume-2" class="w-4 h-4"></i>
+          </button>
+          <button type="button" data-close-modal="modal-timer" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+      <div class="flex justify-center gap-1.5 mb-5">
+        <button type="button" data-timer-mode="25" class="timer-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white">Focus 25m</button>
+        <button type="button" data-timer-mode="5" class="timer-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Short 5m</button>
+        <button type="button" data-timer-mode="15" class="timer-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Long 15m</button>
+      </div>
+      <div class="my-4">
+        <p id="modal-timer-display" class="text-5xl font-extrabold tabular-nums tracking-tight text-slate-900 dark:text-white">25:00</p>
+        <p id="modal-timer-task" class="text-xs text-slate-500 dark:text-slate-400 mt-2 truncate">Ready for focused session</p>
+      </div>
+      <div class="flex items-center justify-center gap-3 mt-6">
+        <button type="button" id="modal-timer-reset" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-sm font-semibold">Reset</button>
+        <button type="button" id="modal-timer-toggle" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-md shadow-indigo-500/20 min-w-[120px]">Start</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sync & Backup Modal (Mobile <-> Laptop) -->
+  <div id="modal-sync" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-md p-5 shadow-2xl border border-slate-200 dark:border-slate-800 max-h-[90vh] overflow-y-auto animate-fade-in">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-bold text-base flex items-center gap-2"><i data-lucide="cloud" class="w-4 h-4 text-indigo-500"></i> Sync Across Mobile & Laptop</h3>
+        <button type="button" data-close-modal="modal-sync" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Sync Modal Tabs -->
+      <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl mb-4">
+        <button type="button" data-sync-tab="cloud" class="sync-tab-btn py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition-all">Cloud Auto-Sync</button>
+        <button type="button" data-sync-tab="manual" class="sync-tab-btn py-1.5 rounded-lg text-xs font-semibold text-slate-500 dark:text-slate-400 transition-all">Manual Backup</button>
+      </div>
+
+      <!-- Tab 1: Free Cloud Auto-Sync -->
+      <div id="sync-panel-cloud" class="space-y-3.5">
+        <div id="cloud-status-banner" class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span id="cloud-banner-dot" class="w-2.5 h-2.5 rounded-full bg-slate-400 shrink-0"></span>
+            <div class="min-w-0">
+              <p id="cloud-banner-title" class="text-xs font-bold text-slate-800 dark:text-slate-100">Local Only (Not Connected)</p>
+              <p id="cloud-banner-sub" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Connect a free Firebase Realtime DB for live sync</p>
+            </div>
+          </div>
+          <button type="button" id="cloud-sync-now-btn" class="hidden shrink-0 px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold">Sync Now</button>
+        </div>
+
+        <form id="cloud-sync-form" class="space-y-3">
+          <div>
+            <label for="cloud-db-url" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Firebase Realtime Database URL</label>
+            <input type="url" id="cloud-db-url" required autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="https://your-app-default-rtdb.firebaseio.com" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="cloud-sync-key" class="block text-xs font-semibold text-slate-600 dark:text-slate-300">Personal Sync Passphrase</label>
+              <button type="button" id="gen-sync-key-btn" class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Generate Key</button>
+            </div>
+            <input type="text" id="cloud-sync-key" required autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="e.g., my-dayflow-secret-9482" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <p class="text-[11px] text-slate-400 mt-1">Passphrase is not case-sensitive. Both devices must show the same Sync Channel ID below.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="submit" id="cloud-connect-btn" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition-colors">Connect & Enable Auto-Sync</button>
+            <button type="button" id="cloud-disconnect-btn" class="hidden px-3.5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 dark:hover:bg-rose-950 text-rose-600 dark:text-rose-400 text-xs font-semibold transition-colors">Disconnect</button>
+          </div>
+        </form>
+
+        <div id="cloud-pair-box" class="hidden p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-900 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-emerald-800 dark:text-emerald-300">Channel: <code id="cloud-channel-id" class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/60">—</code></span>
+            <button type="button" id="copy-pair-btn" class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline shrink-0">Copy Pairing Text</button>
+          </div>
+          <p class="text-[11px] text-emerald-700/90 dark:text-emerald-300/80">Verify this Channel ID matches on both your phone and laptop. Changes sync automatically every 5s.</p>
+          <div class="flex items-center gap-2 pt-1">
+            <button type="button" id="cloud-force-pull-btn" class="flex-1 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-emerald-200 dark:border-emerald-800 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-slate-700">Pull from Cloud</button>
+            <button type="button" id="cloud-force-push-btn" class="flex-1 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-emerald-200 dark:border-emerald-800 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-slate-700">Push to Cloud</button>
+          </div>
+        </div>
+
+        <details class="rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800 p-3 text-xs">
+          <summary class="font-semibold text-slate-700 dark:text-slate-200 cursor-pointer select-none">How to get a free Firebase URL (60 seconds)</summary>
+          <ol class="list-decimal list-inside space-y-1.5 text-[11px] text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">
+            <li>Open <span class="font-semibold">console.firebase.google.com</span> and click <span class="font-semibold">Create a project</span> (Free Spark plan).</li>
+            <li>In the left menu, open <span class="font-semibold">Build → Realtime Database → Create Database</span> and choose <span class="font-semibold">Start in test mode</span>.</li>
+            <li>Copy the database URL at the top (ends in <span class="font-mono">.firebaseio.com</span> or <span class="font-mono">.firebasedatabase.app</span>) and paste it above with a private passphrase.</li>
+          </ol>
+        </details>
+      </div>
+
+      <!-- Tab 2: Manual Backup & Code -->
+      <div id="sync-panel-manual" class="hidden space-y-4">
+        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+          Export a JSON backup file or copy a one-time sync code to transfer your data manually without a cloud account.
+        </p>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" id="export-json-btn" class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">
+            <i data-lucide="download" class="w-4 h-4"></i> Export Backup
+          </button>
+          <label class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer">
+            <i data-lucide="upload" class="w-4 h-4"></i> Import Backup
+            <input type="file" id="import-json-input" accept=".json,application/json" class="sr-only" />
+          </label>
+        </div>
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <label for="sync-code-area" class="text-xs font-semibold text-slate-600 dark:text-slate-300">Quick Sync Code</label>
+            <button type="button" id="copy-sync-code-btn" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Copy Code</button>
+          </div>
+          <textarea id="sync-code-area" rows="3" placeholder="Paste a backup JSON code here to restore..." class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          <button type="button" id="apply-sync-code-btn" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">Restore from Sync Code</button>
+        </div>
+        <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <button type="button" id="load-sample-day-btn" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Load Sample Day</button>
+          <button type="button" id="clear-day-btn" class="text-xs font-semibold text-rose-600 hover:underline">Clear Current Day</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+    <div id="toast-inner" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-medium shadow-xl flex items-center gap-2">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-emerald-600"></i>
+      <span id="toast-msg">Saved</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'dayflow_planner_v1';
+      const CLOUD_CONFIG_KEY = 'dayflow_cloud_sync_v1';
+
+      // ---------- Utility Helpers ----------
+      function getLocalDateKey(dateObj) {
+        const d = dateObj || new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function parseDateKey(key) {
+        const parts = key.split('-').map(Number);
+        return new Date(parts[0], parts[1] - 1, parts[2]);
+      }
+
+      function shiftDateKey(key, deltaDays) {
+        const d = parseDateKey(key);
+        d.setDate(d.getDate() + deltaDays);
+        return getLocalDateKey(d);
+      }
+
+      function formatFriendlyDate(key) {
+        const todayKey = getLocalDateKey(new Date());
+        const tomorrowKey = shiftDateKey(todayKey, 1);
+        const yesterdayKey = shiftDateKey(todayKey, -1);
+        const d = parseDateKey(key);
+        const shortStr = d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+        if (key === todayKey) return `Today, ${shortStr}`;
+        if (key === tomorrowKey) return `Tomorrow, ${shortStr}`;
+        if (key === yesterdayKey) return `Yesterday, ${shortStr}`;
+        return shortStr;
+      }
+
+      function uid(prefix) {
+        return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+      }
+
+      function timeToMins(t) {
+        if (!t || !t.includes(':')) return 0;
+        const [h, m] = t.split(':').map(Number);
+        return (h || 0) * 60 + (m || 0);
+      }
+
+      function minsToTime(totalMins) {
+        const clamped = ((totalMins % 1440) + 1440) % 1440;
+        const h = Math.floor(clamped / 60);
+        const m = clamped % 60;
+        return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+      }
+
+      function formatTime12h(t) {
+        if (!t) return '';
+        const [hStr, mStr] = t.split(':');
+        let h = Number(hStr);
+        const ampm = h >= 12 ? 'PM' : 'AM';
+        h = h % 12 || 12;
+        return `${h}:${mStr} ${ampm}`;
+      }
+
+      function durationMins(start, end) {
+        const diff = timeToMins(end) - timeToMins(start);
+        return diff > 0 ? diff : 30;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // ---------- Constants & Presets ----------
+      const CATEGORY_META = {
+        work: { label: 'Deep Work', color: '#6366f1', bg: 'bg-indigo-50 dark:bg-indigo-950/50', text: 'text-indigo-700 dark:text-indigo-300', border: 'border-l-indigo-500' },
+        fitness: { label: 'Workout', color: '#10b981', bg: 'bg-emerald-50 dark:bg-emerald-950/50', text: 'text-emerald-700 dark:text-emerald-300', border: 'border-l-emerald-500' },
+        meal: { label: 'Meal', color: '#f59e0b', bg: 'bg-amber-50 dark:bg-amber-950/50', text: 'text-amber-700 dark:text-amber-300', border: 'border-l-amber-500' },
+        personal: { label: 'Personal', color: '#8b5cf6', bg: 'bg-violet-50 dark:bg-violet-950/50', text: 'text-violet-700 dark:text-violet-300', border: 'border-l-violet-500' },
+        break: { label: 'Rest & Break', color: '#0ea5e9', bg: 'bg-sky-50 dark:bg-sky-950/50', text: 'text-sky-700 dark:text-sky-300', border: 'border-l-sky-500' }
+      };
+
+      const MOODS = [
+        { id: 'great', emoji: '🤩', label: 'Great' },
+        { id: 'good', emoji: '🙂', label: 'Good' },
+        { id: 'okay', emoji: '😐', label: 'Okay' },
+        { id: 'tired', emoji: '😴', label: 'Tired' },
+        { id: 'stressed', emoji: '😣', label: 'Stressed' }
+      ];
+
+      const WORKOUT_PRESETS = [
+        {
+          name: 'Upper Body Strength', type: 'Strength', duration: 45, calories: 310, time: '07:00',
+          exercises: [
+            { id: uid('ex'), name: 'Push-ups / Bench Press', sets: 4, reps: '10', weight: '60kg', done: false },
+            { id: uid('ex'), name: 'Dumbbell Rows', sets: 4, reps: '12', weight: '20kg', done: false },
+            { id: uid('ex'), name: 'Overhead Press', sets: 3, reps: '10', weight: '35kg', done: false }
+          ]
+        },
+        {
+          name: '5K Tempo Run', type: 'Cardio', duration: 30, calories: 340, time: '06:30',
+          exercises: [
+            { id: uid('ex'), name: 'Warm-up Jog', sets: 1, reps: '5 min', weight: '-', done: false },
+            { id: uid('ex'), name: 'Steady 5K Run', sets: 1, reps: '5 km', weight: '-', done: false }
+          ]
+        },
+        {
+          name: '20-Min HIIT Circuit', type: 'HIIT', duration: 20, calories: 240, time: '18:00',
+          exercises: [
+            { id: uid('ex'), name: 'Burpees & Jump Squats', sets: 4, reps: '40s on / 20s off', weight: 'BW', done: false },
+            { id: uid('ex'), name: 'Mountain Climbers & Plank', sets: 4, reps: '40s on / 20s off', weight: 'BW', done: false }
+          ]
+        },
+        {
+          name: 'Evening Mobility & Yoga', type: 'Yoga & Mobility', duration: 25, calories: 110, time: '19:30',
+          exercises: [
+            { id: uid('ex'), name: 'Sun Salutations', sets: 5, reps: 'flow', weight: 'BW', done: false },
+            { id: uid('ex'), name: 'Hip & Thoracic Stretch', sets: 2, reps: '5 min', weight: 'BW', done: false }
+          ]
+        }
+      ];
+
+      const MEAL_PRESETS = [
+        { name: 'Protein Oats, Berries & Chia', slot: 'Breakfast', time: '08:30', kcal: 420, protein: 30, carbs: 52, fat: 10 },
+        { name: 'Grilled Paneer / Chicken Quinoa Bowl', slot: 'Lunch', time: '13:00', kcal: 580, protein: 42, carbs: 56, fat: 18 },
+        { name: 'Greek Yogurt, Almonds & Apple', slot: 'Snacks', time: '16:30', kcal: 240, protein: 16, carbs: 24, fat: 9 },
+        { name: 'Dal, Steamed Rice, Stir-Fry & Salad', slot: 'Dinner', time: '20:00', kcal: 540, protein: 24, carbs: 74, fat: 14 }
+      ];
+
+      // ---------- State Management ----------
+      function createEmptyDay() {
+        return {
+          schedule: [],
+          workouts: [],
+          meals: [],
+          water: 0,
+          habitsDone: {},
+          mood: 'good',
+          energy: 4,
+          sleep: '',
+          priorities: '',
+          journal: ''
+        };
+      }
+
+      function createSampleDay() {
+        return {
+          schedule: [
+            { id: uid('sc'), title: 'Morning Workout: Upper Body Strength', start: '07:00', end: '07:45', category: 'fitness', priority: 'high', notes: 'Focus on controlled reps and 60s rest.', done: true },
+            { id: uid('sc'), title: 'Breakfast & Hydration', start: '08:30', end: '09:00', category: 'meal', priority: 'medium', notes: 'Protein oats + 2 glasses of water', done: true },
+            { id: uid('sc'), title: 'Deep Work: Core Project Sprint', start: '09:30', end: '11:30', category: 'work', priority: 'high', notes: 'Phone on Do Not Disturb, complete main deliverable.', done: false },
+            { id: uid('sc'), title: 'Lunch Break & Short Walk', start: '13:00', end: '13:45', category: 'meal', priority: 'medium', notes: 'Step away from screens for 15 minutes.', done: false },
+            { id: uid('sc'), title: 'Emails, Calls & Admin Wrap-up', start: '14:30', end: '16:00', category: 'work', priority: 'medium', notes: 'Clear inbox and prep tomorrow agenda.', done: false },
+            { id: uid('sc'), title: 'Evening Reading & Unwind', start: '21:00', end: '21:45', category: 'personal', priority: 'low', notes: 'Read 20 pages before bed.', done: false }
+          ],
+          workouts: [
+            {
+              id: uid('wk'),
+              name: 'Upper Body Strength',
+              type: 'Strength',
+              duration: 45,
+              calories: 320,
+              time: '07:00',
+              exercises: [
+                { id: uid('ex'), name: 'Incline Dumbbell Press', sets: 4, reps: '10', weight: '22kg', done: true },
+                { id: uid('ex'), name: 'Pull-ups / Lat Pulldown', sets: 4, reps: '10', weight: 'BW', done: true },
+                { id: uid('ex'), name: 'Lateral Raises', sets: 3, reps: '15', weight: '8kg', done: false }
+              ]
+            }
+          ],
+          meals: [
+            { id: uid('ml'), name: 'Protein Oats, Berries & Chia', slot: 'Breakfast', time: '08:30', kcal: 420, protein: 30, carbs: 52, fat: 10 },
+            { id: uid('ml'), name: 'Grilled Paneer & Quinoa Bowl', slot: 'Lunch', time: '13:00', kcal: 580, protein: 42, carbs: 56, fat: 18 }
+          ],
+          water: 4,
+          habitsDone: { hab_sun: true, hab_steps: false, hab_read: false, hab_stretch: true },
+          mood: 'good',
+          energy: 4,
+          sleep: '7.5',
+          priorities: '1. Complete morning deep work block\n2. Hit protein and water goals\n3. Wind down without screens by 10:30 PM',
+          journal: 'Strong start with the morning workout. Keeping afternoon light to protect focus.'
+        };
+      }
+
+      function defaultState() {
+        const today = getLocalDateKey(new Date());
+        const days = {};
+        days[today] = createSampleDay();
+        // Add light workout history for previous 2 days so the 7-day trend chart is informative
+        const d1 = shiftDateKey(today, -1);
+        const d2 = shiftDateKey(today, -2);
+        days[d1] = Object.assign(createEmptyDay(), {
+          workouts: [{ id: uid('wk'), name: '5K Easy Run', type: 'Cardio', duration: 32, calories: 310, time: '07:15', exercises: [] }]
+        });
+        days[d2] = Object.assign(createEmptyDay(), {
+          workouts: [{ id: uid('wk'), name: 'Full Body Mobility', type: 'Yoga & Mobility', duration: 25, calories: 110, time: '18:30', exercises: [] }]
+        });
+
+        return {
+          theme: 'light',
+          goals: { kcal: 2200, protein: 140, carbs: 240, fat: 70, water: 8 },
+          habits: [
+            { id: 'hab_sun', name: '10 min morning sunlight' },
+            { id: 'hab_steps', name: '8,000+ daily steps' },
+            { id: 'hab_stretch', name: 'Post-workout stretch' },
+            { id: 'hab_read', name: 'Read 20 minutes' }
+          ],
+          days
+        };
+      }
+
+      function normalizeDay(d) {
+        const base = createEmptyDay();
+        if (!d || typeof d !== 'object') return base;
+        const merged = Object.assign(base, d);
+        merged.schedule = Array.isArray(merged.schedule) ? merged.schedule.filter(Boolean) : [];
+        merged.workouts = Array.isArray(merged.workouts)
+          ? merged.workouts.filter(Boolean).map(w => Object.assign({}, w, {
+              exercises: Array.isArray(w.exercises) ? w.exercises.filter(Boolean) : []
+            }))
+          : [];
+        merged.meals = Array.isArray(merged.meals) ? merged.meals.filter(Boolean) : [];
+        merged.habitsDone = (merged.habitsDone && typeof merged.habitsDone === 'object' && !Array.isArray(merged.habitsDone))
+          ? merged.habitsDone
+          : {};
+        merged.water = Number(merged.water) || 0;
+        merged.energy = Number(merged.energy) || 4;
+        return merged;
+      }
+
+      function normalizeState(parsed) {
+        const fallback = defaultState();
+        if (!parsed || typeof parsed !== 'object') return fallback;
+        const next = {
+          theme: parsed.theme === 'dark' ? 'dark' : 'light',
+          updatedAt: Number(parsed.updatedAt) || 0,
+          goals: Object.assign({}, fallback.goals, parsed.goals || {}),
+          habits: Array.isArray(parsed.habits) ? parsed.habits.filter(Boolean) : fallback.habits,
+          days: {}
+        };
+        const rawDays = (parsed.days && typeof parsed.days === 'object') ? parsed.days : {};
+        Object.keys(rawDays).forEach(k => {
+          next.days[k] = normalizeDay(rawDays[k]);
+        });
+        return next;
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object' || !parsed.days) return defaultState();
+          return normalizeState(parsed);
+        } catch (e) {
+          return defaultState();
+        }
+      }
+
+      const cloudSync = {
+        url: '',
+        key: '',
+        enabled: false,
+        status: 'local', // 'local' | 'syncing' | 'synced' | 'error'
+        lastSyncedAt: null,
+        lastError: '',
+        pushTimer: null,
+        pollInterval: null,
+        inFlight: false
+      };
+
+      function loadCloudConfig() {
+        try {
+          const raw = localStorage.getItem(CLOUD_CONFIG_KEY);
+          if (!raw) return;
+          const cfg = JSON.parse(raw);
+          if (cfg && cfg.url && cfg.key) {
+            cloudSync.url = cfg.url;
+            cloudSync.key = cfg.key;
+            cloudSync.enabled = !!cfg.enabled;
+          }
+        } catch (e) {}
+      }
+
+      function saveCloudConfig() {
+        try {
+          localStorage.setItem(CLOUD_CONFIG_KEY, JSON.stringify({
+            url: cloudSync.url,
+            key: cloudSync.key,
+            enabled: cloudSync.enabled
+          }));
+        } catch (e) {}
+      }
+
+      function sanitizeFirebaseUrl(rawUrl) {
+        const trimmed = String(rawUrl || '').trim().replace(/\/+$/, '');
+        if (!trimmed.startsWith('https://')) return '';
+        return trimmed;
+      }
+
+      function getSyncChannelId(passphrase) {
+        // Case-insensitive deterministic hash so mobile auto-capitalization never splits channels
+        const str = String(passphrase || '').trim().toLowerCase();
+        let h1 = 0xdeadbeef ^ str.length;
+        let h2 = 0x41c6ce57 ^ str.length;
+        for (let i = 0; i < str.length; i++) {
+          const ch = str.charCodeAt(i);
+          h1 = Math.imul(h1 ^ ch, 2654435761);
+          h2 = Math.imul(h2 ^ ch, 1597334677);
+        }
+        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+        const token = (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+        const safePrefix = str.replace(/[^a-z0-9]/g, '').slice(0, 8) || 'user';
+        return `${safePrefix}_${token}`;
+      }
+
+      function buildSyncEndpoint(baseUrl, passphrase) {
+        return `${baseUrl}/dayflow_sync/${getSyncChannelId(passphrase)}.json`;
+      }
+
+      function updateCloudStatusUI() {
+        const dDot = document.getElementById('desktop-sync-dot');
+        const dLabel = document.getElementById('desktop-sync-label');
+        const mDot = document.getElementById('mobile-sync-dot');
+        const bDot = document.getElementById('cloud-banner-dot');
+        const bTitle = document.getElementById('cloud-banner-title');
+        const bSub = document.getElementById('cloud-banner-sub');
+        const syncNowBtn = document.getElementById('cloud-sync-now-btn');
+        const discBtn = document.getElementById('cloud-disconnect-btn');
+        const pairBox = document.getElementById('cloud-pair-box');
+        const connectBtn = document.getElementById('cloud-connect-btn');
+
+        let dotClass = 'bg-slate-400';
+        let shortText = 'Sync / Backup';
+        let titleText = 'Local Only (Not Connected)';
+        let subText = 'Connect a free Firebase Realtime DB for live sync';
+
+        if (cloudSync.enabled) {
+          if (cloudSync.status === 'syncing') {
+            dotClass = 'bg-amber-400 animate-pulse';
+            shortText = 'Syncing...';
+            titleText = 'Syncing with Cloud...';
+            subText = 'Updating your schedule across devices';
+          } else if (cloudSync.status === 'synced') {
+            dotClass = 'bg-emerald-500';
+            shortText = 'Auto-Synced';
+            titleText = 'Cloud Auto-Sync Active';
+            const tStr = cloudSync.lastSyncedAt
+              ? new Date(cloudSync.lastSyncedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+              : 'just now';
+            subText = `Last synced at ${tStr}`;
+          } else if (cloudSync.status === 'error') {
+            dotClass = 'bg-rose-500';
+            shortText = 'Sync Error';
+            titleText = 'Sync Paused (Check Connection)';
+            subText = cloudSync.lastError || 'Could not reach Firebase URL';
+          }
+        }
+
+        if (dDot) dDot.className = `w-2 h-2 rounded-full shrink-0 ${dotClass}`;
+        if (dLabel) dLabel.textContent = shortText;
+        if (mDot) mDot.className = `absolute top-1.5 right-1.5 w-2 h-2 rounded-full ${dotClass}`;
+        if (bDot) bDot.className = `w-2.5 h-2.5 rounded-full shrink-0 ${dotClass}`;
+        if (bTitle) bTitle.textContent = titleText;
+        if (bSub) bSub.textContent = subText;
+        if (syncNowBtn) syncNowBtn.classList.toggle('hidden', !cloudSync.enabled);
+        if (discBtn) discBtn.classList.toggle('hidden', !cloudSync.enabled);
+        if (pairBox) pairBox.classList.toggle('hidden', !cloudSync.enabled);
+        const chEl = document.getElementById('cloud-channel-id');
+        if (chEl) chEl.textContent = cloudSync.enabled ? getSyncChannelId(cloudSync.key) : '—';
+        if (connectBtn) connectBtn.textContent = cloudSync.enabled ? 'Update Sync Settings' : 'Connect & Enable Auto-Sync';
+      }
+
+      async function pushToCloud() {
+        if (!cloudSync.enabled || !cloudSync.url || !cloudSync.key) return;
+        const endpoint = buildSyncEndpoint(cloudSync.url, cloudSync.key);
+        cloudSync.inFlight = true;
+        cloudSync.status = 'syncing';
+        updateCloudStatusUI();
+        try {
+          const res = await fetch(endpoint, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(state)
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          cloudSync.status = 'synced';
+          cloudSync.lastSyncedAt = Date.now();
+          cloudSync.lastError = '';
+        } catch (err) {
+          cloudSync.status = 'error';
+          cloudSync.lastError = err && err.message ? err.message : 'Network error';
+        } finally {
+          cloudSync.inFlight = false;
+          updateCloudStatusUI();
+        }
+      }
+
+      function scheduleCloudPush() {
+        if (!cloudSync.enabled) return;
+        if (cloudSync.pushTimer) clearTimeout(cloudSync.pushTimer);
+        cloudSync.pushTimer = setTimeout(() => {
+          cloudSync.pushTimer = null;
+          pushToCloud();
+        }, 650);
+      }
+
+      async function pullFromCloud(isInitialConnect, forcePull) {
+        if (!cloudSync.enabled || !cloudSync.url || !cloudSync.key) return false;
+        if (cloudSync.inFlight || (!forcePull && cloudSync.pushTimer)) return false;
+        const endpoint = buildSyncEndpoint(cloudSync.url, cloudSync.key);
+        cloudSync.inFlight = true;
+        if (isInitialConnect || forcePull) {
+          cloudSync.status = 'syncing';
+          updateCloudStatusUI();
+        }
+        try {
+          const res = await fetch(endpoint, { method: 'GET', cache: 'no-store' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const remote = await res.json();
+          const localUpdated = Number(state.updatedAt) || 0;
+          const remoteUpdated = remote && typeof remote === 'object' ? (Number(remote.updatedAt) || 0) : 0;
+
+          if (remote && typeof remote === 'object' && (forcePull || (remoteUpdated > 0 && remoteUpdated > localUpdated))) {
+            // Remote is newer (or force pull) -> normalize to restore any empty arrays stripped by Firebase
+            const activeEl = document.activeElement;
+            const activeId = activeEl && (activeEl.tagName === 'TEXTAREA' || activeEl.tagName === 'INPUT') ? activeEl.id : null;
+            state = normalizeState(remote);
+            if (!state.updatedAt) state.updatedAt = Date.now();
+            saveState(true);
+            applyTheme();
+            renderAll();
+            if (activeId) {
+              const el = document.getElementById(activeId);
+              if (el) el.focus();
+            }
+            if (isInitialConnect || forcePull) showToast('Pulled latest schedule from cloud');
+          } else if (isInitialConnect && (!remote || !remote.days || localUpdated > remoteUpdated)) {
+            // Local has data and remote is empty or older -> push local up
+            cloudSync.inFlight = false;
+            await pushToCloud();
+            return true;
+          }
+
+          cloudSync.status = 'synced';
+          cloudSync.lastSyncedAt = Date.now();
+          cloudSync.lastError = '';
+          return true;
+        } catch (err) {
+          cloudSync.status = 'error';
+          cloudSync.lastError = err && err.message ? err.message : 'Could not connect';
+          return false;
+        } finally {
+          cloudSync.inFlight = false;
+          updateCloudStatusUI();
+        }
+      }
+
+      function startCloudPolling() {
+        if (cloudSync.pollInterval) clearInterval(cloudSync.pollInterval);
+        cloudSync.pollInterval = null;
+        if (!cloudSync.enabled) return;
+        cloudSync.pollInterval = setInterval(() => {
+          if (document.visibilityState === 'visible') {
+            pullFromCloud(false);
+          }
+        }, 5000);
+      }
+
+      function saveState(skipCloudPush) {
+        if (!skipCloudPush) {
+          state.updatedAt = Date.now();
+        }
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Storage may be unavailable in restricted sandboxes
+        }
+        if (!skipCloudPush && cloudSync.enabled) {
+          scheduleCloudPush();
+        }
+      }
+
+      let state = loadState();
+      let currentDateKey = getLocalDateKey(new Date());
+      let currentView = 'dashboard';
+      let currentCategoryFilter = 'all';
+
+      // Chart instances
+      let timeBalanceChart = null;
+      let weeklyWorkoutChart = null;
+
+      // Focus Timer state
+      const timer = {
+        modeMins: 25,
+        remainingSecs: 25 * 60,
+        running: false,
+        intervalId: null,
+        muted: false,
+        taskTitle: 'Ready for focused session'
+      };
+
+      function getCurrentDay() {
+        if (!state.days[currentDateKey]) {
+          state.days[currentDateKey] = createEmptyDay();
+        }
+        return state.days[currentDateKey];
+      }
+
+      // ---------- Toast & Audio ----------
+      let toastTimeout = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        const msgEl = document.getElementById('toast-msg');
+        msgEl.textContent = msg;
+        el.classList.remove('opacity-0', 'translate-y-2');
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          el.classList.add('opacity-0', 'translate-y-2');
+        }, 2600);
+      }
+
+      function playChime() {
+        if (timer.muted) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.18);
+          gain.gain.setValueAtTime(0.15, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.55);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.6);
+        } catch (e) {}
+      }
+
+      // ---------- Theme ----------
+      function applyTheme() {
+        const isDark = state.theme === 'dark';
+        document.documentElement.classList.toggle('dark', isDark);
+        const iconName = isDark ? 'sun' : 'moon';
+        const dBtn = document.getElementById('desktop-theme-btn');
+        const mBtn = document.getElementById('mobile-theme-btn');
+        if (dBtn) dBtn.innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4"></i>`;
+        if (mBtn) mBtn.innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4"></i>`;
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function toggleTheme() {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        saveState();
+        applyTheme();
+        renderCharts();
+      }
+
+      // ---------- Modal Helpers ----------
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('hidden');
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      }
+
+      // ---------- Navigation ----------
+      function switchView(viewName) {
+        currentView = viewName;
+        document.querySelectorAll('.view-section').forEach(sec => {
+          sec.classList.toggle('hidden', sec.id !== `view-${viewName}`);
+        });
+
+        // Desktop sidebar active state
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          const active = btn.dataset.nav === viewName;
+          btn.className = active
+            ? 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 transition-all'
+            : 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-all';
+        });
+
+        // Mobile bottom nav active state
+        document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+          const active = btn.dataset.nav === viewName;
+          btn.className = active
+            ? 'mobile-nav-btn flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[11px] font-bold text-indigo-600 dark:text-indigo-400 min-w-[56px]'
+            : 'mobile-nav-btn flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[11px] font-medium text-slate-500 dark:text-slate-400 min-w-[56px]';
+        });
+
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // ---------- Focus Timer Logic ----------
+      function formatTimerDisplay(secs) {
+        const m = Math.floor(secs / 60);
+        const s = secs % 60;
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      function renderTimerUI() {
+        const str = formatTimerDisplay(timer.remainingSecs);
+        const sideDisp = document.getElementById('sidebar-timer-display');
+        const modDisp = document.getElementById('modal-timer-display');
+        const sideTask = document.getElementById('sidebar-timer-task');
+        const modTask = document.getElementById('modal-timer-task');
+        const sideBtn = document.getElementById('sidebar-timer-toggle');
+        const modBtn = document.getElementById('modal-timer-toggle');
+        const mDot = document.getElementById('mobile-timer-dot');
+
+        if (sideDisp) sideDisp.textContent = str;
+        if (modDisp) modDisp.textContent = str;
+        if (sideTask) sideTask.textContent = timer.taskTitle;
+        if (modTask) modTask.textContent = timer.taskTitle;
+        if (modBtn) modBtn.textContent = timer.running ? 'Pause' : 'Start';
+        if (sideBtn) {
+          sideBtn.innerHTML = timer.running
+            ? '<i data-lucide="pause" class="w-4 h-4 fill-current"></i>'
+            : '<i data-lucide="play" class="w-4 h-4 fill-current"></i>';
+        }
+        if (mDot) mDot.classList.toggle('hidden', !timer.running);
+
+        document.querySelectorAll('.timer-mode-btn').forEach(btn => {
+          const isActive = Number(btn.dataset.timerMode) === timer.modeMins;
+          btn.className = isActive
+            ? 'timer-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white'
+            : 'timer-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+        });
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function toggleTimer() {
+        if (timer.running) {
+          if (timer.intervalId) clearInterval(timer.intervalId);
+          timer.intervalId = null;
+          timer.running = false;
+        } else {
+          if (timer.remainingSecs <= 0) timer.remainingSecs = timer.modeMins * 60;
+          if (timer.intervalId) clearInterval(timer.intervalId);
+          timer.running = true;
+          timer.intervalId = setInterval(() => {
+            timer.remainingSecs -= 1;
+            if (timer.remainingSecs <= 0) {
+              clearInterval(timer.intervalId);
+              timer.intervalId = null;
+              timer.running = false;
+              timer.remainingSecs = 0;
+              playChime();
+              showToast('Focus session complete!');
+            }
+            renderTimerUI();
+          }, 1000);
+        }
+        renderTimerUI();
+      }
+
+      function resetTimer(newModeMins) {
+        if (timer.intervalId) clearInterval(timer.intervalId);
+        timer.intervalId = null;
+        timer.running = false;
+        if (newModeMins) timer.modeMins = newModeMins;
+        timer.remainingSecs = timer.modeMins * 60;
+        renderTimerUI();
+      }
+
+      function startTimerForTask(title) {
+        timer.taskTitle = title || 'Focused Session';
+        resetTimer(25);
+        toggleTimer();
+        openModal('modal-timer');
+      }
+
+      // ---------- Render Functions ----------
+      function renderHeaderAndBadges() {
+        const day = getCurrentDay();
+        document.getElementById('current-date-label').textContent = formatFriendlyDate(currentDateKey);
+        document.getElementById('date-picker').value = currentDateKey;
+
+        const schedDone = day.schedule.filter(s => s.done).length;
+        const schedTotal = day.schedule.length;
+        const wkMins = day.workouts.reduce((sum, w) => sum + (Number(w.duration) || 0), 0);
+        const mealKcal = day.meals.reduce((sum, m) => sum + (Number(m.kcal) || 0), 0);
+
+        document.getElementById('sidebar-schedule-badge').textContent = `${schedDone}/${schedTotal}`;
+        document.getElementById('sidebar-workout-badge').textContent = `${wkMins}m`;
+        document.getElementById('sidebar-meal-badge').textContent = `${mealKcal}`;
+      }
+
+      function renderDashboard() {
+        const day = getCurrentDay();
+        const goals = state.goals;
+
+        // Greeting based on local hour
+        const hr = new Date().getHours();
+        let greet = 'Good evening';
+        if (hr < 12) greet = 'Good morning';
+        else if (hr < 17) greet = 'Good afternoon';
+        document.getElementById('greeting-title').textContent = `${greet}! Here is your day`;
+        document.getElementById('greeting-subtitle').textContent = formatFriendlyDate(currentDateKey);
+
+        // Overall Day Score (Schedule + Habits + Water + Workout presence)
+        const schedDone = day.schedule.filter(s => s.done).length;
+        const schedTotal = day.schedule.length;
+        const habitsDoneCount = state.habits.filter(h => day.habitsDone[h.id]).length;
+        const habitsTotal = state.habits.length;
+        const totalTrackables = schedTotal + habitsTotal;
+        const totalCompleted = schedDone + habitsDoneCount;
+        const scorePct = totalTrackables > 0 ? Math.round((totalCompleted / totalTrackables) * 100) : 0;
+
+        const circumference = 2 * Math.PI * 26;
+        const offset = circumference - (scorePct / 100) * circumference;
+        document.getElementById('dash-ring-circle').style.strokeDashoffset = offset;
+        document.getElementById('dash-ring-pct').textContent = `${scorePct}%`;
+        document.getElementById('dash-ring-detail').textContent = `${totalCompleted} of ${totalTrackables} done`;
+
+        // KPI 1: Schedule
+        const plannedMins = day.schedule.reduce((sum, s) => sum + durationMins(s.start, s.end), 0);
+        const schedPct = schedTotal > 0 ? Math.round((schedDone / schedTotal) * 100) : 0;
+        document.getElementById('kpi-schedule-pct').textContent = `${schedPct}%`;
+        document.getElementById('kpi-schedule-val').textContent = `${schedDone} / ${schedTotal}`;
+        document.getElementById('kpi-schedule-sub').textContent = `${(plannedMins / 60).toFixed(1)}h planned`;
+
+        // KPI 2: Workouts
+        const wkMins = day.workouts.reduce((sum, w) => sum + (Number(w.duration) || 0), 0);
+        const wkCals = day.workouts.reduce((sum, w) => sum + (Number(w.calories) || 0), 0);
+        document.getElementById('kpi-workout-count').textContent = `${day.workouts.length} ${day.workouts.length === 1 ? 'session' : 'sessions'}`;
+        document.getElementById('kpi-workout-val').textContent = `${wkMins} min`;
+        document.getElementById('kpi-workout-sub').textContent = `${wkCals} kcal burned`;
+
+        // KPI 3: Meals
+        const kcal = day.meals.reduce((sum, m) => sum + (Number(m.kcal) || 0), 0);
+        const protein = day.meals.reduce((sum, m) => sum + (Number(m.protein) || 0), 0);
+        const kcalPct = goals.kcal > 0 ? Math.round((kcal / goals.kcal) * 100) : 0;
+        document.getElementById('kpi-meal-pct').textContent = `${kcalPct}%`;
+        document.getElementById('kpi-meal-val').textContent = `${kcal} kcal`;
+        document.getElementById('kpi-meal-sub').textContent = `${protein}g protein`;
+
+        // KPI 4: Water
+        document.getElementById('kpi-water-val').textContent = `${day.water} / ${goals.water}`;
+        document.getElementById('kpi-water-sub').textContent = `${day.water * 250} ml logged`;
+
+        // Dashboard Timeline Preview (up to 5 sorted items)
+        const dashList = document.getElementById('dash-timeline-list');
+        const sorted = [...day.schedule].sort((a, b) => timeToMins(a.start) - timeToMins(b.start));
+        if (sorted.length === 0) {
+          dashList.innerHTML = `
+            <div class="text-center py-8 px-4 rounded-xl border border-dashed border-slate-200 dark:border-slate-800">
+              <p class="text-sm font-medium text-slate-500 dark:text-slate-400">No activities scheduled for this day yet.</p>
+              <button type="button" data-action="open-add-schedule" class="mt-3 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">Add First Activity</button>
+            </div>`;
+        } else {
+          dashList.innerHTML = sorted.slice(0, 6).map(item => {
+            const meta = CATEGORY_META[item.category] || CATEGORY_META.work;
+            return `
+              <div class="flex items-center gap-3 p-3 rounded-xl border border-slate-100 dark:border-slate-800/80 border-l-4 ${meta.border} bg-slate-50/70 dark:bg-slate-800/40 hover:bg-slate-100/70 dark:hover:bg-slate-800/70 transition-colors">
+                <button type="button" data-action="toggle-sched" data-id="${item.id}" class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-colors ${item.done ? 'bg-indigo-600 border-indigo-600 text-white' : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900'}" aria-label="Toggle activity complete">
+                  ${item.done ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+                </button>
+                <div class="min-w-0 flex-1">
+                  <p class="text-sm font-semibold truncate ${item.done ? 'line-through text-slate-400' : 'text-slate-800 dark:text-slate-100'}">${escapeHtml(item.title)}</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">${formatTime12h(item.start)} – ${formatTime12h(item.end)} · <span class="font-medium">${meta.label}</span></p>
+                </div>
+                <button type="button" data-action="focus-sched" data-id="${item.id}" class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-white dark:hover:bg-slate-700" title="Start focus timer">
+                  <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>`;
+          }).join('');
+        }
+
+        // Dashboard Total Hours
+        document.getElementById('dash-total-hours').textContent = `${(plannedMins / 60).toFixed(1)} hrs`;
+
+        // Quick Mood Picker
+        const dashMood = document.getElementById('dash-mood-buttons');
+        dashMood.innerHTML = MOODS.map(m => {
+          const active = day.mood === m.id;
+          return `
+            <button type="button" data-action="set-mood" data-mood="${m.id}" class="flex-1 py-2 rounded-xl flex flex-col items-center gap-0.5 border transition-all ${active ? 'bg-indigo-50 dark:bg-indigo-950/60 border-indigo-400 dark:border-indigo-500 scale-105' : 'border-transparent hover:bg-slate-100 dark:hover:bg-slate-800'}">
+              <span class="text-lg">${m.emoji}</span>
+              <span class="text-[10px] font-medium text-slate-600 dark:text-slate-300">${m.label}</span>
+            </button>`;
+        }).join('');
+
+        // Quick Habits Preview
+        const dashHabits = document.getElementById('dash-habits-preview');
+        if (state.habits.length === 0) {
+          dashHabits.innerHTML = '<p class="text-xs text-slate-400">No habits added yet.</p>';
+        } else {
+          dashHabits.innerHTML = state.habits.slice(0, 4).map(h => {
+            const checked = !!day.habitsDone[h.id];
+            return `
+              <button type="button" data-action="toggle-habit" data-id="${h.id}" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left text-xs font-medium transition-colors ${checked ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300' : 'bg-slate-50 dark:bg-slate-800/60 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+                <span class="w-4 h-4 rounded flex items-center justify-center border ${checked ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 dark:border-slate-600'}">
+                  ${checked ? '<i data-lucide="check" class="w-3 h-3"></i>' : ''}
+                </span>
+                <span class="${checked ? 'line-through opacity-75' : ''}">${escapeHtml(h.name)}</span>
+              </button>`;
+          }).join('');
+        }
+      }
+
+      function renderSchedule() {
+        const day = getCurrentDay();
+        // Update filter pills
+        document.querySelectorAll('.cat-filter-btn').forEach(btn => {
+          const active = btn.dataset.catFilter === currentCategoryFilter;
+          btn.className = active
+            ? 'cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-indigo-600 text-white shadow-sm transition-all'
+            : 'cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-indigo-300 transition-all';
+        });
+
+        const container = document.getElementById('schedule-timeline');
+        let items = [...day.schedule].sort((a, b) => timeToMins(a.start) - timeToMins(b.start));
+        if (currentCategoryFilter !== 'all') {
+          items = items.filter(i => i.category === currentCategoryFilter);
+        }
+
+        if (items.length === 0) {
+          container.innerHTML = `
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 p-10 text-center">
+              <div class="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="calendar-plus" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-bold text-base mb-1">Your schedule is open</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Add time blocks to structure your work, workouts, and meals.</p>
+              <button type="button" data-action="open-add-schedule" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">Add Activity</button>
+            </div>`;
+          return;
+        }
+
+        container.innerHTML = items.map(item => {
+          const meta = CATEGORY_META[item.category] || CATEGORY_META.work;
+          const mins = durationMins(item.start, item.end);
+          const prioBadge = item.priority === 'high'
+            ? '<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400">High</span>'
+            : item.priority === 'low'
+              ? '<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-500">Low</span>'
+              : '';
+
+          return `
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 border-l-4 ${meta.border} p-4 shadow-sm flex flex-col sm:flex-row sm:items-center gap-3 transition-all ${item.done ? 'opacity-70' : ''}">
+              <div class="flex items-start gap-3 flex-1 min-w-0">
+                <button type="button" data-action="toggle-sched" data-id="${item.id}" class="mt-0.5 w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 transition-colors ${item.done ? 'bg-indigo-600 border-indigo-600 text-white' : 'border-slate-300 dark:border-slate-600 hover:border-indigo-500'}" aria-label="Mark activity complete">
+                  ${item.done ? '<i data-lucide="check" class="w-4 h-4"></i>' : ''}
+                </button>
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <span class="text-xs font-bold tabular-nums text-slate-700 dark:text-slate-200">${formatTime12h(item.start)} – ${formatTime12h(item.end)}</span>
+                    <span class="text-[11px] text-slate-400">(${mins}m)</span>
+                    <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold ${meta.bg} ${meta.text}">${meta.label}</span>
+                    ${prioBadge}
+                  </div>
+                  <h4 class="font-bold text-sm sm:text-base ${item.done ? 'line-through text-slate-400' : 'text-slate-900 dark:text-white'}">${escapeHtml(item.title)}</h4>
+                  ${item.notes ? `<p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${escapeHtml(item.notes)}</p>` : ''}
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 self-end sm:self-center shrink-0">
+                <button type="button" data-action="focus-sched" data-id="${item.id}" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-950 text-indigo-600 dark:text-indigo-400 text-xs font-semibold flex items-center gap-1">
+                  <i data-lucide="timer" class="w-3.5 h-3.5"></i> Focus
+                </button>
+                <button type="button" data-action="edit-sched" data-id="${item.id}" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Edit activity">
+                  <i data-lucide="pencil" class="w-4 h-4"></i>
+                </button>
+                <button type="button" data-action="delete-sched" data-id="${item.id}" class="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40" aria-label="Delete activity">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      function renderWorkouts() {
+        const day = getCurrentDay();
+        const mins = day.workouts.reduce((s, w) => s + (Number(w.duration) || 0), 0);
+        const cals = day.workouts.reduce((s, w) => s + (Number(w.calories) || 0), 0);
+        let exDone = 0, exTotal = 0;
+        day.workouts.forEach(w => {
+          (w.exercises || []).forEach(ex => {
+            exTotal++;
+            if (ex.done) exDone++;
+          });
+        });
+
+        document.getElementById('wk-stat-mins').textContent = `${mins} min`;
+        document.getElementById('wk-stat-cals').textContent = `${cals} kcal`;
+        document.getElementById('wk-stat-ex').textContent = `${exDone} / ${exTotal}`;
+
+        // Presets
+        const presetsEl = document.getElementById('workout-presets');
+        presetsEl.innerHTML = WORKOUT_PRESETS.map((p, idx) => `
+          <button type="button" data-action="add-wk-preset" data-idx="${idx}" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:hover:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-semibold flex items-center gap-1.5 transition-colors">
+            <i data-lucide="zap" class="w-3.5 h-3.5"></i> ${escapeHtml(p.name)} (${p.duration}m)
+          </button>`).join('');
+
+        // Workout cards
+        const listEl = document.getElementById('workouts-list');
+        if (day.workouts.length === 0) {
+          listEl.innerHTML = `
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 p-8 text-center">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="dumbbell" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-bold text-base mb-1">No workouts logged today</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Pick a quick template above or log a custom session.</p>
+            </div>`;
+        } else {
+          listEl.innerHTML = day.workouts.map(w => `
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-2 mb-1">
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">${escapeHtml(w.type)}</span>
+                    ${w.time ? `<span class="text-xs text-slate-400">${formatTime12h(w.time)}</span>` : ''}
+                  </div>
+                  <h4 class="font-bold text-base">${escapeHtml(w.name)}</h4>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${w.duration} mins · ~${w.calories} kcal burned</p>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button type="button" data-action="edit-wk" data-id="${w.id}" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Edit workout">
+                    <i data-lucide="pencil" class="w-4 h-4"></i>
+                  </button>
+                  <button type="button" data-action="delete-wk" data-id="${w.id}" class="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40" aria-label="Delete workout">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+              ${(w.exercises && w.exercises.length > 0) ? `
+                <div class="space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+                  ${w.exercises.map(ex => `
+                    <button type="button" data-action="toggle-ex" data-wk-id="${w.id}" data-ex-id="${ex.id}" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-left text-xs transition-colors ${ex.done ? 'bg-emerald-50/80 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300' : 'bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+                      <span class="flex items-center gap-2.5 font-medium">
+                        <span class="w-4 h-4 rounded flex items-center justify-center border ${ex.done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 dark:border-slate-600'}">
+                          ${ex.done ? '<i data-lucide="check" class="w-3 h-3"></i>' : ''}
+                        </span>
+                        <span class="${ex.done ? 'line-through opacity-80' : ''}">${escapeHtml(ex.name)}</span>
+                      </span>
+                      <span class="text-[11px] text-slate-500 dark:text-slate-400 font-semibold tabular-nums">${ex.sets} × ${escapeHtml(ex.reps)}${ex.weight && ex.weight !== '-' ? ` · ${escapeHtml(ex.weight)}` : ''}</span>
+                    </button>
+                  `).join('')}
+                </div>` : ''}
+            </div>`).join('');
+        }
+      }
+
+      function renderMeals() {
+        const day = getCurrentDay();
+        const goals = state.goals;
+
+        const totals = day.meals.reduce((acc, m) => {
+          acc.kcal += Number(m.kcal) || 0;
+          acc.protein += Number(m.protein) || 0;
+          acc.carbs += Number(m.carbs) || 0;
+          acc.fat += Number(m.fat) || 0;
+          return acc;
+        }, { kcal: 0, protein: 0, carbs: 0, fat: 0 });
+
+        document.getElementById('meal-total-kcal').textContent = totals.kcal;
+        document.getElementById('meal-goal-kcal').textContent = `/ ${goals.kcal} kcal`;
+        const rem = goals.kcal - totals.kcal;
+        document.getElementById('meal-remaining-kcal').textContent = rem >= 0 ? `${rem} left` : `${Math.abs(rem)} over`;
+
+        const kcalPct = goals.kcal > 0 ? Math.min(100, Math.round((totals.kcal / goals.kcal) * 100)) : 0;
+        const pPct = goals.protein > 0 ? Math.min(100, Math.round((totals.protein / goals.protein) * 100)) : 0;
+        const cPct = goals.carbs > 0 ? Math.min(100, Math.round((totals.carbs / goals.carbs) * 100)) : 0;
+        const fPct = goals.fat > 0 ? Math.min(100, Math.round((totals.fat / goals.fat) * 100)) : 0;
+
+        document.getElementById('meal-kcal-bar').style.width = `${kcalPct}%`;
+        document.getElementById('macro-protein-text').textContent = `${totals.protein}/${goals.protein}g`;
+        document.getElementById('macro-protein-bar').style.width = `${pPct}%`;
+        document.getElementById('macro-carbs-text').textContent = `${totals.carbs}/${goals.carbs}g`;
+        document.getElementById('macro-carbs-bar').style.width = `${cPct}%`;
+        document.getElementById('macro-fat-text').textContent = `${totals.fat}/${goals.fat}g`;
+        document.getElementById('macro-fat-bar').style.width = `${fPct}%`;
+
+        // Water glasses
+        const waterGoal = Math.max(4, Number(goals.water) || 8);
+        document.getElementById('water-ml-badge').textContent = `${day.water * 250} / ${waterGoal * 250} ml`;
+        const glassesGrid = document.getElementById('water-glasses-grid');
+        let glassesHtml = '';
+        for (let i = 1; i <= waterGoal; i++) {
+          const filled = i <= day.water;
+          glassesHtml += `
+            <button type="button" data-action="set-water" data-val="${i}" class="h-10 rounded-xl flex items-center justify-center border transition-all ${filled ? 'bg-sky-500 border-sky-500 text-white shadow-sm' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-400 hover:border-sky-400'}" aria-label="Set water to ${i} glasses">
+              <i data-lucide="droplet" class="w-4 h-4 ${filled ? 'fill-current' : ''}"></i>
+            </button>`;
+        }
+        glassesGrid.innerHTML = glassesHtml;
+
+        // Meal Presets
+        const presetsEl = document.getElementById('meal-presets');
+        presetsEl.innerHTML = MEAL_PRESETS.map((p, idx) => `
+          <button type="button" data-action="add-meal-preset" data-idx="${idx}" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/50 dark:hover:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-semibold flex items-center gap-1.5 transition-colors">
+            <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> ${escapeHtml(p.name)} (${p.kcal} kcal)
+          </button>`).join('');
+
+        // Slots
+        const slots = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
+        const slotsContainer = document.getElementById('meals-slots-container');
+        slotsContainer.innerHTML = slots.map(slot => {
+          const slotMeals = day.meals.filter(m => m.slot === slot);
+          const slotKcal = slotMeals.reduce((s, m) => s + (Number(m.kcal) || 0), 0);
+          return `
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-sm flex flex-col">
+              <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2">
+                  <h4 class="font-bold text-sm">${slot}</h4>
+                  <span class="text-xs text-slate-400 font-medium">${slotKcal} kcal</span>
+                </div>
+                <button type="button" data-action="open-add-meal-slot" data-slot="${slot}" class="text-xs font-semibold text-amber-600 dark:text-amber-400 hover:underline flex items-center gap-0.5">
+                  <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add
+                </button>
+              </div>
+              <div class="space-y-2 flex-1">
+                ${slotMeals.length === 0
+                  ? '<p class="text-xs text-slate-400 italic py-2">Nothing logged yet</p>'
+                  : slotMeals.map(m => `
+                    <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+                      <div class="min-w-0">
+                        <p class="text-sm font-semibold truncate">${escapeHtml(m.name)}</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">${m.kcal} kcal · P ${m.protein}g · C ${m.carbs}g · F ${m.fat}g ${m.time ? `· ${formatTime12h(m.time)}` : ''}</p>
+                      </div>
+                      <div class="flex items-center gap-1 shrink-0">
+                        <button type="button" data-action="edit-meal" data-id="${m.id}" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200" aria-label="Edit meal"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                        <button type="button" data-action="delete-meal" data-id="${m.id}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600" aria-label="Delete meal"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                      </div>
+                    </div>`).join('')}
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      function renderWellness() {
+        const day = getCurrentDay();
+        const doneCount = state.habits.filter(h => day.habitsDone[h.id]).length;
+        document.getElementById('habits-count-badge').textContent = `${doneCount}/${state.habits.length} done`;
+
+        const listEl = document.getElementById('habits-full-list');
+        if (state.habits.length === 0) {
+          listEl.innerHTML = '<p class="text-xs text-slate-400 py-4 text-center">Add your first daily habit above.</p>';
+        } else {
+          listEl.innerHTML = state.habits.map(h => {
+            const checked = !!day.habitsDone[h.id];
+            return `
+              <div class="flex items-center justify-between gap-2 p-3 rounded-xl border transition-colors ${checked ? 'bg-emerald-50/70 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-900' : 'bg-slate-50 dark:bg-slate-800/50 border-slate-200/70 dark:border-slate-800'}">
+                <button type="button" data-action="toggle-habit" data-id="${h.id}" class="flex items-center gap-3 flex-1 text-left">
+                  <span class="w-5 h-5 rounded-md border flex items-center justify-center ${checked ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900'}">
+                    ${checked ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+                  </span>
+                  <span class="text-sm font-medium ${checked ? 'line-through text-slate-400' : ''}">${escapeHtml(h.name)}</span>
+                </button>
+                <button type="button" data-action="delete-habit" data-id="${h.id}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600" aria-label="Delete habit">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>`;
+          }).join('');
+        }
+
+        // Mood buttons
+        const moodWrap = document.getElementById('wellness-mood-buttons');
+        moodWrap.innerHTML = MOODS.map(m => {
+          const active = day.mood === m.id;
+          return `
+            <button type="button" data-action="set-mood" data-mood="${m.id}" class="py-2.5 rounded-xl flex flex-col items-center gap-1 border transition-all ${active ? 'bg-indigo-50 dark:bg-indigo-950/60 border-indigo-500 scale-105' : 'bg-slate-50 dark:bg-slate-800/60 border-transparent hover:border-slate-300'}">
+              <span class="text-xl">${m.emoji}</span>
+              <span class="text-[11px] font-medium">${m.label}</span>
+            </button>`;
+        }).join('');
+
+        // Energy, sleep, priorities, journal
+        document.getElementById('energy-slider').value = day.energy || 4;
+        document.getElementById('energy-value-label').textContent = `${day.energy || 4} / 5`;
+        document.getElementById('sleep-hours-input').value = day.sleep || '';
+        document.getElementById('top-priorities-input').value = day.priorities || '';
+        document.getElementById('daily-journal-input').value = day.journal || '';
+      }
+
+      function renderCharts() {
+        if (typeof Chart === 'undefined') return;
+        const isDark = state.theme === 'dark';
+        const textColor = isDark ? '#94a3b8' : '#64748b';
+        const gridColor = isDark ? 'rgba(148,163,184,0.12)' : 'rgba(15,23,42,0.06)';
+
+        // 1. Time Balance Doughnut Chart (Dashboard)
+        const balanceCanvas = document.getElementById('timeBalanceChart');
+        if (balanceCanvas && currentView === 'dashboard') {
+          const day = getCurrentDay();
+          const sums = { work: 0, fitness: 0, meal: 0, personal: 0, break: 0 };
+          day.schedule.forEach(s => {
+            const cat = sums.hasOwnProperty(s.category) ? s.category : 'work';
+            sums[cat] += durationMins(s.start, s.end);
+          });
+          const labels = [];
+          const dataVals = [];
+          const colors = [];
+          Object.keys(sums).forEach(k => {
+            if (sums[k] > 0) {
+              labels.push(CATEGORY_META[k].label);
+              dataVals.push(Math.round((sums[k] / 60) * 10) / 10);
+              colors.push(CATEGORY_META[k].color);
+            }
+          });
+          if (dataVals.length === 0) {
+            labels.push('Unplanned');
+            dataVals.push(1);
+            colors.push(isDark ? '#334155' : '#e2e8f0');
+          }
+
+          if (timeBalanceChart) timeBalanceChart.destroy();
+          timeBalanceChart = new Chart(balanceCanvas.getContext('2d'), {
+            type: 'doughnut',
+            data: {
+              labels,
+              datasets: [{ data: dataVals, backgroundColor: colors, borderWidth: 0, hoverOffset: 6 }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              cutout: '66%',
+              plugins: {
+                legend: { position: 'right', labels: { color: textColor, boxWidth: 10, padding: 12, font: { size: 11, family: 'Inter' } } }
+              }
+            }
+          });
+        }
+
+        // 2. 7-Day Workout Minutes Bar Chart (Workouts View)
+        const wkCanvas = document.getElementById('weeklyWorkoutChart');
+        if (wkCanvas && currentView === 'workouts') {
+          const labels = [];
+          const values = [];
+          for (let i = 6; i >= 0; i--) {
+            const k = shiftDateKey(currentDateKey, -i);
+            const d = parseDateKey(k);
+            labels.push(d.toLocaleDateString(undefined, { weekday: 'short' }));
+            const dayObj = state.days[k];
+            const mins = dayObj ? dayObj.workouts.reduce((s, w) => s + (Number(w.duration) || 0), 0) : 0;
+            values.push(mins);
+          }
+
+          if (weeklyWorkoutChart) weeklyWorkoutChart.destroy();
+          weeklyWorkoutChart = new Chart(wkCanvas.getContext('2d'), {
+            type: 'bar',
+            data: {
+              labels,
+              datasets: [{
+                label: 'Minutes',
+                data: values,
+                backgroundColor: '#10b981',
+                borderRadius: 8,
+                maxBarThickness: 28
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: {
+                x: { grid: { display: false }, ticks: { color: textColor, font: { size: 11 } } },
+                y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: textColor, font: { size: 11 } } }
+              }
+            }
+          });
+        }
+      }
+
+      function renderAll() {
+        renderHeaderAndBadges();
+        renderDashboard();
+        renderSchedule();
+        renderWorkouts();
+        renderMeals();
+        renderWellness();
+        renderTimerUI();
+        renderCharts();
+        if (window.lucide) lucide.createIcons();
+      }
+
+      // ---------- Modal Openers for Add/Edit ----------
+      function openScheduleModal(editItem) {
+        const titleEl = document.getElementById('modal-schedule-title');
+        document.getElementById('sched-id').value = editItem ? editItem.id : '';
+        document.getElementById('sched-title').value = editItem ? editItem.title : '';
+        document.getElementById('sched-start').value = editItem ? editItem.start : '09:00';
+        document.getElementById('sched-end').value = editItem ? editItem.end : '10:00';
+        document.getElementById('sched-category').value = editItem ? editItem.category : 'work';
+        document.getElementById('sched-priority').value = editItem ? editItem.priority : 'medium';
+        document.getElementById('sched-notes').value = editItem ? (editItem.notes || '') : '';
+        titleEl.textContent = editItem ? 'Edit Activity' : 'Add Activity';
+        openModal('modal-schedule');
+      }
+
+      function addExerciseRowToModal(ex) {
+        const wrap = document.getElementById('wk-exercises-container');
+        const row = document.createElement('div');
+        row.className = 'ex-row grid grid-cols-12 gap-1.5 items-center';
+        row.innerHTML = `
+          <input type="text" placeholder="Exercise name" value="${escapeHtml(ex ? ex.name : '')}" class="ex-name col-span-5 px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
+          <input type="number" placeholder="Sets" min="1" value="${ex ? ex.sets : 3}" class="ex-sets col-span-2 px-2 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
+          <input type="text" placeholder="Reps" value="${escapeHtml(ex ? ex.reps : '12')}" class="ex-reps col-span-2 px-2 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
+          <input type="text" placeholder="kg/BW" value="${escapeHtml(ex ? ex.weight : '')}" class="ex-weight col-span-2 px-2 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
+          <button type="button" class="remove-ex-row col-span-1 p-1 text-slate-400 hover:text-rose-500 flex justify-center" aria-label="Remove exercise">
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>`;
+        wrap.appendChild(row);
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function openWorkoutModal(editItem) {
+        document.getElementById('modal-workout-title').textContent = editItem ? 'Edit Workout' : 'Log Workout';
+        document.getElementById('wk-id').value = editItem ? editItem.id : '';
+        document.getElementById('wk-name').value = editItem ? editItem.name : '';
+        document.getElementById('wk-type').value = editItem ? editItem.type : 'Strength';
+        document.getElementById('wk-duration').value = editItem ? editItem.duration : 45;
+        document.getElementById('wk-calories').value = editItem ? editItem.calories : 300;
+        document.getElementById('wk-time').value = editItem ? (editItem.time || '07:00') : '07:00';
+        document.getElementById('wk-sync-schedule-wrap').classList.toggle('hidden', !!editItem);
+
+        const exWrap = document.getElementById('wk-exercises-container');
+        exWrap.innerHTML = '';
+        if (editItem && editItem.exercises && editItem.exercises.length > 0) {
+          editItem.exercises.forEach(ex => addExerciseRowToModal(ex));
+        } else {
+          addExerciseRowToModal({ name: '', sets: 3, reps: '12', weight: '' });
+        }
+        openModal('modal-workout');
+      }
+
+      function openMealModal(editItem, presetSlot) {
+        document.getElementById('modal-meal-title').textContent = editItem ? 'Edit Meal' : 'Log Meal';
+        document.getElementById('meal-id').value = editItem ? editItem.id : '';
+        document.getElementById('meal-name').value = editItem ? editItem.name : '';
+        document.getElementById('meal-slot').value = editItem ? editItem.slot : (presetSlot || 'Lunch');
+        document.getElementById('meal-time').value = editItem ? (editItem.time || '13:00') : '13:00';
+        document.getElementById('meal-kcal').value = editItem ? editItem.kcal : 450;
+        document.getElementById('meal-protein').value = editItem ? editItem.protein : 28;
+        document.getElementById('meal-carbs').value = editItem ? editItem.carbs : 45;
+        document.getElementById('meal-fat').value = editItem ? editItem.fat : 14;
+        document.getElementById('meal-sync-schedule-wrap').classList.toggle('hidden', !!editItem);
+        openModal('modal-meal');
+      }
+
+      function openGoalsModal() {
+        document.getElementById('goal-kcal').value = state.goals.kcal;
+        document.getElementById('goal-protein').value = state.goals.protein;
+        document.getElementById('goal-carbs').value = state.goals.carbs;
+        document.getElementById('goal-fat').value = state.goals.fat;
+        document.getElementById('goal-water').value = state.goals.water;
+        openModal('modal-goals');
+      }
+
+      function switchSyncTab(tabName) {
+        document.getElementById('sync-panel-cloud').classList.toggle('hidden', tabName !== 'cloud');
+        document.getElementById('sync-panel-manual').classList.toggle('hidden', tabName !== 'manual');
+        document.querySelectorAll('.sync-tab-btn').forEach(btn => {
+          const active = btn.dataset.syncTab === tabName;
+          btn.className = active
+            ? 'sync-tab-btn py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition-all'
+            : 'sync-tab-btn py-1.5 rounded-lg text-xs font-semibold text-slate-500 dark:text-slate-400 transition-all';
+        });
+      }
+
+      function openSyncModal() {
+        document.getElementById('sync-code-area').value = JSON.stringify(state);
+        document.getElementById('cloud-db-url').value = cloudSync.url || '';
+        document.getElementById('cloud-sync-key').value = cloudSync.key || '';
+        updateCloudStatusUI();
+        switchSyncTab('cloud');
+        openModal('modal-sync');
+      }
+
+      // ---------- Event Listeners ----------
+      function bindEvents() {
+        // Navigation buttons
+        document.querySelectorAll('[data-nav]').forEach(btn => {
+          btn.addEventListener('click', () => switchView(btn.dataset.nav));
+        });
+        document.querySelectorAll('[data-jump]').forEach(btn => {
+          btn.addEventListener('click', () => switchView(btn.dataset.jump));
+        });
+
+        // Date navigation
+        document.getElementById('prev-day-btn').addEventListener('click', () => {
+          currentDateKey = shiftDateKey(currentDateKey, -1);
+          renderAll();
+        });
+        document.getElementById('next-day-btn').addEventListener('click', () => {
+          currentDateKey = shiftDateKey(currentDateKey, 1);
+          renderAll();
+        });
+        document.getElementById('today-btn').addEventListener('click', () => {
+          currentDateKey = getLocalDateKey(new Date());
+          renderAll();
+        });
+        document.getElementById('date-display-btn').addEventListener('click', () => {
+          const picker = document.getElementById('date-picker');
+          if (picker.showPicker) picker.showPicker();
+          else picker.click();
+        });
+        document.getElementById('date-picker').addEventListener('change', (e) => {
+          if (e.target.value) {
+            currentDateKey = e.target.value;
+            renderAll();
+          }
+        });
+
+        // Theme & Sync buttons
+        document.getElementById('desktop-theme-btn').addEventListener('click', toggleTheme);
+        document.getElementById('mobile-theme-btn').addEventListener('click', toggleTheme);
+        document.getElementById('desktop-sync-btn').addEventListener('click', openSyncModal);
+        document.getElementById('mobile-sync-btn').addEventListener('click', openSyncModal);
+
+        // Quick Add buttons
+        document.getElementById('quick-add-btn').addEventListener('click', () => openModal('modal-quick-add'));
+        document.getElementById('mobile-fab-btn').addEventListener('click', () => openModal('modal-quick-add'));
+        document.getElementById('qa-schedule-btn').addEventListener('click', () => { closeModal('modal-quick-add'); openScheduleModal(null); });
+        document.getElementById('qa-workout-btn').addEventListener('click', () => { closeModal('modal-quick-add'); openWorkoutModal(null); });
+        document.getElementById('qa-meal-btn').addEventListener('click', () => { closeModal('modal-quick-add'); openMealModal(null); });
+        document.getElementById('qa-wellness-btn').addEventListener('click', () => { closeModal('modal-quick-add'); switchView('wellness'); });
+
+        // Primary Add buttons per view
+        document.getElementById('add-schedule-btn').addEventListener('click', () => openScheduleModal(null));
+        document.getElementById('add-workout-btn').addEventListener('click', () => openWorkoutModal(null));
+        document.getElementById('add-meal-btn').addEventListener('click', () => openMealModal(null));
+        document.getElementById('edit-goals-btn').addEventListener('click', openGoalsModal);
+
+        // Close modal buttons & backdrop clicks
+        document.querySelectorAll('[data-close-modal]').forEach(btn => {
+          btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+        });
+        document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+          backdrop.addEventListener('click', (e) => {
+            if (e.target === backdrop) backdrop.classList.add('hidden');
+          });
+        });
+
+        // Category Filter bar
+        document.querySelectorAll('.cat-filter-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            currentCategoryFilter = btn.dataset.catFilter;
+            renderSchedule();
+            if (window.lucide) lucide.createIcons();
+          });
+        });
+
+        // Water +/- buttons
+        function adjustWater(delta) {
+          const day = getCurrentDay();
+          day.water = Math.max(0, Math.min(24, (day.water || 0) + delta));
+          saveState();
+          renderAll();
+        }
+        document.getElementById('dash-water-minus').addEventListener('click', () => adjustWater(-1));
+        document.getElementById('dash-water-plus').addEventListener('click', () => adjustWater(1));
+        document.getElementById('water-remove-btn').addEventListener('click', () => adjustWater(-1));
+        document.getElementById('water-add-btn').addEventListener('click', () => adjustWater(1));
+
+        // Focus Timer controls
+        document.getElementById('open-timer-modal-btn').addEventListener('click', () => openModal('modal-timer'));
+        document.getElementById('mobile-timer-btn').addEventListener('click', () => openModal('modal-timer'));
+        document.getElementById('sidebar-timer-toggle').addEventListener('click', toggleTimer);
+        document.getElementById('modal-timer-toggle').addEventListener('click', toggleTimer);
+        document.getElementById('modal-timer-reset').addEventListener('click', () => resetTimer());
+        document.querySelectorAll('.timer-mode-btn').forEach(btn => {
+          btn.addEventListener('click', () => resetTimer(Number(btn.dataset.timerMode)));
+        });
+        document.getElementById('timer-mute-btn').addEventListener('click', () => {
+          timer.muted = !timer.muted;
+          document.getElementById('timer-mute-btn').innerHTML = `<i data-lucide="${timer.muted ? 'volume-x' : 'volume-2'}" class="w-4 h-4"></i>`;
+          if (window.lucide) lucide.createIcons();
+        });
+
+        // Schedule Form Submit
+        document.getElementById('schedule-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const day = getCurrentDay();
+          const id = document.getElementById('sched-id').value;
+          const payload = {
+            id: id || uid('sc'),
+            title: document.getElementById('sched-title').value.trim(),
+            start: document.getElementById('sched-start').value,
+            end: document.getElementById('sched-end').value,
+            category: document.getElementById('sched-category').value,
+            priority: document.getElementById('sched-priority').value,
+            notes: document.getElementById('sched-notes').value.trim(),
+            done: false
+          };
+          if (id) {
+            const idx = day.schedule.findIndex(s => s.id === id);
+            if (idx > -1) {
+              payload.done = day.schedule[idx].done;
+              day.schedule[idx] = payload;
+            }
+          } else {
+            day.schedule.push(payload);
+          }
+          saveState();
+          closeModal('modal-schedule');
+          renderAll();
+          showToast(id ? 'Activity updated' : 'Activity added to schedule');
+        });
+
+        // Add Exercise Row in Workout Modal
+        document.getElementById('add-exercise-row-btn').addEventListener('click', () => addExerciseRowToModal(null));
+        document.getElementById('wk-exercises-container').addEventListener('click', (e) => {
+          const btn = e.target.closest('.remove-ex-row');
+          if (btn) btn.closest('.ex-row').remove();
+        });
+
+        // Workout Form Submit
+        document.getElementById('workout-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const day = getCurrentDay();
+          const id = document.getElementById('wk-id').value;
+          const exercises = [];
+          document.querySelectorAll('#wk-exercises-container .ex-row').forEach(row => {
+            const name = row.querySelector('.ex-name').value.trim();
+            if (name) {
+              exercises.push({
+                id: uid('ex'),
+                name,
+                sets: Number(row.querySelector('.ex-sets').value) || 3,
+                reps: row.querySelector('.ex-reps').value.trim() || '10',
+                weight: row.querySelector('.ex-weight').value.trim() || '-',
+                done: false
+              });
+            }
+          });
+
+          const duration = Number(document.getElementById('wk-duration').value) || 30;
+          const time = document.getElementById('wk-time').value || '07:00';
+          const name = document.getElementById('wk-name').value.trim();
+          const payload = {
+            id: id || uid('wk'),
+            name,
+            type: document.getElementById('wk-type').value,
+            duration,
+            calories: Number(document.getElementById('wk-calories').value) || 0,
+            time,
+            exercises
+          };
+
+          if (id) {
+            const idx = day.workouts.findIndex(w => w.id === id);
+            if (idx > -1) day.workouts[idx] = payload;
+          } else {
+            day.workouts.push(payload);
+            if (document.getElementById('wk-sync-schedule').checked) {
+              const endTime = minsToTime(timeToMins(time) + duration);
+              day.schedule.push({
+                id: uid('sc'),
+                title: `Workout: ${name}`,
+                start: time,
+                end: endTime,
+                category: 'fitness',
+                priority: 'high',
+                notes: `${payload.type} · ~${payload.calories} kcal`,
+                done: false
+              });
+            }
+          }
+          saveState();
+          closeModal('modal-workout');
+          renderAll();
+          showToast(id ? 'Workout updated' : 'Workout logged');
+        });
+
+        // Meal Form Submit
+        document.getElementById('meal-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const day = getCurrentDay();
+          const id = document.getElementById('meal-id').value;
+          const name = document.getElementById('meal-name').value.trim();
+          const slot = document.getElementById('meal-slot').value;
+          const time = document.getElementById('meal-time').value || '13:00';
+          const payload = {
+            id: id || uid('ml'),
+            name,
+            slot,
+            time,
+            kcal: Number(document.getElementById('meal-kcal').value) || 0,
+            protein: Number(document.getElementById('meal-protein').value) || 0,
+            carbs: Number(document.getElementById('meal-carbs').value) || 0,
+            fat: Number(document.getElementById('meal-fat').value) || 0
+          };
+          if (id) {
+            const idx = day.meals.findIndex(m => m.id === id);
+            if (idx > -1) day.meals[idx] = payload;
+          } else {
+            day.meals.push(payload);
+            if (document.getElementById('meal-sync-schedule').checked) {
+              day.schedule.push({
+                id: uid('sc'),
+                title: `${slot}: ${name}`,
+                start: time,
+                end: minsToTime(timeToMins(time) + 30),
+                category: 'meal',
+                priority: 'medium',
+                notes: `${payload.kcal} kcal · ${payload.protein}g protein`,
+                done: false
+              });
+            }
+          }
+          saveState();
+          closeModal('modal-meal');
+          renderAll();
+          showToast(id ? 'Meal updated' : 'Meal logged');
+        });
+
+        // Goals Form Submit
+        document.getElementById('goals-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          state.goals = {
+            kcal: Number(document.getElementById('goal-kcal').value) || 2200,
+            protein: Number(document.getElementById('goal-protein').value) || 140,
+            carbs: Number(document.getElementById('goal-carbs').value) || 240,
+            fat: Number(document.getElementById('goal-fat').value) || 70,
+            water: Number(document.getElementById('goal-water').value) || 8
+          };
+          saveState();
+          closeModal('modal-goals');
+          renderAll();
+          showToast('Daily goals updated');
+        });
+
+        // Add Habit Form
+        document.getElementById('add-habit-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const input = document.getElementById('new-habit-input');
+          const name = input.value.trim();
+          if (!name) return;
+          state.habits.push({ id: uid('hab'), name });
+          input.value = '';
+          saveState();
+          renderAll();
+          showToast('Habit added');
+        });
+
+        // Wellness inputs (Energy, Sleep, Priorities, Journal)
+        function flashNotesSaved() {
+          const ind = document.getElementById('notes-saved-indicator');
+          ind.classList.remove('opacity-0');
+          setTimeout(() => ind.classList.add('opacity-0'), 1500);
+        }
+
+        document.getElementById('energy-slider').addEventListener('input', (e) => {
+          const day = getCurrentDay();
+          day.energy = Number(e.target.value);
+          document.getElementById('energy-value-label').textContent = `${day.energy} / 5`;
+          saveState();
+        });
+        document.getElementById('sleep-hours-input').addEventListener('input', (e) => {
+          const day = getCurrentDay();
+          day.sleep = e.target.value;
+          saveState();
+        });
+        document.getElementById('top-priorities-input').addEventListener('input', (e) => {
+          const day = getCurrentDay();
+          day.priorities = e.target.value;
+          saveState();
+          flashNotesSaved();
+        });
+        document.getElementById('daily-journal-input').addEventListener('input', (e) => {
+          const day = getCurrentDay();
+          day.journal = e.target.value;
+          saveState();
+          flashNotesSaved();
+        });
+
+        // Sync & Backup Modal actions
+        // Sync Modal Tabs
+        document.querySelectorAll('.sync-tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => switchSyncTab(btn.dataset.syncTab));
+        });
+
+        // Generate random passphrase
+        document.getElementById('gen-sync-key-btn').addEventListener('click', () => {
+          const rand = 'dayflow-' + Math.random().toString(36).slice(2, 7) + '-' + Math.random().toString(36).slice(2, 7);
+          document.getElementById('cloud-sync-key').value = rand;
+          showToast('Generated private sync key');
+        });
+
+        // Connect Cloud Auto-Sync
+        document.getElementById('cloud-sync-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const url = sanitizeFirebaseUrl(document.getElementById('cloud-db-url').value);
+          const key = document.getElementById('cloud-sync-key').value.trim();
+          if (!url) {
+            showToast('Enter a valid https:// Firebase URL');
+            return;
+          }
+          if (key.length < 4) {
+            showToast('Passphrase must be at least 4 characters');
+            return;
+          }
+          cloudSync.url = url;
+          cloudSync.key = key;
+          cloudSync.enabled = true;
+          saveCloudConfig();
+          const ok = await pullFromCloud(true);
+          startCloudPolling();
+          if (ok) {
+            showToast('Cloud Auto-Sync enabled!');
+          } else {
+            showToast('Connection failed — check URL & DB rules');
+          }
+        });
+
+        // Sync Now button
+        document.getElementById('cloud-sync-now-btn').addEventListener('click', async () => {
+          const ok = await pullFromCloud(true, false);
+          if (ok) showToast('Synced with cloud');
+          else showToast('Sync failed — check connection');
+        });
+
+        // Force Pull & Force Push buttons
+        document.getElementById('cloud-force-pull-btn').addEventListener('click', async () => {
+          const ok = await pullFromCloud(true, true);
+          if (!ok) showToast('Could not pull from cloud');
+        });
+        document.getElementById('cloud-force-push-btn').addEventListener('click', async () => {
+          state.updatedAt = Date.now();
+          saveState(true);
+          await pushToCloud();
+          if (cloudSync.status === 'synced') showToast('Pushed this device to cloud');
+          else showToast('Push failed — check connection');
+        });
+
+        // Disconnect Cloud Auto-Sync
+        document.getElementById('cloud-disconnect-btn').addEventListener('click', () => {
+          cloudSync.enabled = false;
+          cloudSync.status = 'local';
+          if (cloudSync.pollInterval) clearInterval(cloudSync.pollInterval);
+          cloudSync.pollInterval = null;
+          if (cloudSync.pushTimer) clearTimeout(cloudSync.pushTimer);
+          cloudSync.pushTimer = null;
+          saveCloudConfig();
+          updateCloudStatusUI();
+          showToast('Cloud Auto-Sync disconnected');
+        });
+
+        // Copy Pairing Text
+        document.getElementById('copy-pair-btn').addEventListener('click', () => {
+          const text = `DayFlow Auto-Sync\nFirebase URL: ${cloudSync.url}\nPassphrase: ${cloudSync.key}`;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => showToast('Pairing details copied')).catch(() => showToast('Copy failed'));
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+            showToast('Pairing details copied');
+          }
+        });
+
+        // Pull when switching back to tab/window
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible' && cloudSync.enabled) {
+            pullFromCloud(false);
+          }
+        });
+        window.addEventListener('focus', () => {
+          if (cloudSync.enabled) pullFromCloud(false);
+        });
+
+        document.getElementById('export-json-btn').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `dayflow-backup-${getLocalDateKey(new Date())}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast('Backup file exported');
+        });
+
+        document.getElementById('import-json-input').addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(reader.result);
+              if (!parsed || !parsed.days) throw new Error('Invalid format');
+              state = Object.assign(defaultState(), parsed);
+              saveState();
+              applyTheme();
+              renderAll();
+              closeModal('modal-sync');
+              showToast('Backup restored successfully');
+            } catch (err) {
+              showToast('Could not read backup file');
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+
+        document.getElementById('copy-sync-code-btn').addEventListener('click', () => {
+          const area = document.getElementById('sync-code-area');
+          area.value = JSON.stringify(state);
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(area.value).then(() => showToast('Sync code copied')).catch(() => {
+              area.select();
+              document.execCommand('copy');
+              showToast('Sync code copied');
+            });
+          } else {
+            area.select();
+            document.execCommand('copy');
+            showToast('Sync code copied');
+          }
+        });
+
+        document.getElementById('apply-sync-code-btn').addEventListener('click', () => {
+          const raw = document.getElementById('sync-code-area').value.trim();
+          try {
+            const parsed = JSON.parse(raw);
+            if (!parsed || !parsed.days) throw new Error('Invalid');
+            state = Object.assign(defaultState(), parsed);
+            saveState();
+            applyTheme();
+            renderAll();
+            closeModal('modal-sync');
+            showToast('Synced from code');
+          } catch (err) {
+            showToast('Invalid sync code format');
+          }
+        });
+
+        document.getElementById('load-sample-day-btn').addEventListener('click', () => {
+          state.days[currentDateKey] = createSampleDay();
+          saveState();
+          renderAll();
+          closeModal('modal-sync');
+          showToast('Sample day loaded');
+        });
+
+        document.getElementById('clear-day-btn').addEventListener('click', () => {
+          state.days[currentDateKey] = createEmptyDay();
+          saveState();
+          renderAll();
+          closeModal('modal-sync');
+          showToast('Current day cleared');
+        });
+
+        // Delegated Click Handler for Dynamic Content inside <main>
+        document.getElementById('app-main').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-action]');
+          if (!btn) return;
+          const action = btn.dataset.action;
+          const day = getCurrentDay();
+
+          if (action === 'open-add-schedule') {
+            openScheduleModal(null);
+          } else if (action === 'toggle-sched') {
+            const item = day.schedule.find(s => s.id === btn.dataset.id);
+            if (item) {
+              item.done = !item.done;
+              saveState();
+              renderAll();
+            }
+          } else if (action === 'focus-sched') {
+            const item = day.schedule.find(s => s.id === btn.dataset.id);
+            if (item) startTimerForTask(item.title);
+          } else if (action === 'edit-sched') {
+            const item = day.schedule.find(s => s.id === btn.dataset.id);
+            if (item) openScheduleModal(item);
+          } else if (action === 'delete-sched') {
+            day.schedule = day.schedule.filter(s => s.id !== btn.dataset.id);
+            saveState();
+            renderAll();
+            showToast('Activity removed');
+          } else if (action === 'add-wk-preset') {
+            const preset = WORKOUT_PRESETS[Number(btn.dataset.idx)];
+            if (preset) {
+              const copy = JSON.parse(JSON.stringify(preset));
+              copy.id = uid('wk');
+              copy.exercises.forEach(ex => { ex.id = uid('ex'); ex.done = false; });
+              day.workouts.push(copy);
+              saveState();
+              renderAll();
+              showToast(`Added ${copy.name}`);
+            }
+          } else if (action === 'edit-wk') {
+            const wk = day.workouts.find(w => w.id === btn.dataset.id);
+            if (wk) openWorkoutModal(wk);
+          } else if (action === 'delete-wk') {
+            day.workouts = day.workouts.filter(w => w.id !== btn.dataset.id);
+            saveState();
+            renderAll();
+            showToast('Workout removed');
+          } else if (action === 'toggle-ex') {
+            const wk = day.workouts.find(w => w.id === btn.dataset.wkId);
+            if (wk) {
+              const ex = (wk.exercises || []).find(x => x.id === btn.dataset.exId);
+              if (ex) {
+                ex.done = !ex.done;
+                saveState();
+                renderAll();
+              }
+            }
+          } else if (action === 'set-water') {
+            const val = Number(btn.dataset.val);
+            day.water = day.water === val ? val - 1 : val;
+            saveState();
+            renderAll();
+          } else if (action === 'add-meal-preset') {
+            const preset = MEAL_PRESETS[Number(btn.dataset.idx)];
+            if (preset) {
+              day.meals.push(Object.assign({ id: uid('ml') }, preset));
+              saveState();
+              renderAll();
+              showToast(`Logged ${preset.name}`);
+            }
+          } else if (action === 'open-add-meal-slot') {
+            openMealModal(null, btn.dataset.slot);
+          } else if (action === 'edit-meal') {
+            const meal = day.meals.find(m => m.id === btn.dataset.id);
+            if (meal) openMealModal(meal);
+          } else if (action === 'delete-meal') {
+            day.meals = day.meals.filter(m => m.id !== btn.dataset.id);
+            saveState();
+            renderAll();
+            showToast('Meal removed');
+          } else if (action === 'toggle-habit') {
+            const hId = btn.dataset.id;
+            day.habitsDone[hId] = !day.habitsDone[hId];
+            saveState();
+            renderAll();
+          } else if (action === 'delete-habit') {
+            const hId = btn.dataset.id;
+            state.habits = state.habits.filter(h => h.id !== hId);
+            saveState();
+            renderAll();
+            showToast('Habit removed');
+          } else if (action === 'set-mood') {
+            day.mood = btn.dataset.mood;
+            saveState();
+            renderAll();
+          }
+        });
+      }
+
+      // ---------- Init ----------
+      window.addEventListener('DOMContentLoaded', () => {
+        loadCloudConfig();
+        applyTheme();
+        bindEvents();
+        switchView('dashboard');
+        updateCloudStatusUI();
+        if (cloudSync.enabled) {
+          pullFromCloud(false);
+          startCloudPolling();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
